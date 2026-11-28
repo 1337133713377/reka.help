@@ -8,14 +8,10 @@ Site statique, sans étape de build ni dépendance : du HTML, une feuille de sty
 index.html            présentation
 help.html             centre d'aide (recherche, sommaire, dépannage)
 404.html              page introuvable
-assets/css/style.css  styles (palette du thème « Dark Studio Pro » de REKA)
-assets/js/site.js     langue, thèmes, recherche, visionneuse
-assets/js/fx.js       effets : relief 3D sous le pointeur, console et égaliseur 3D du haut de page,
-                      carrousel de thèmes, vue éclatée d'une strip, mini-console interactive
-assets/js/mic.js      micro de studio XLR en 3D qui tourne au défilement (charge three.js à la demande)
+assets/css/style.css  styles : bandeaux pleine largeur (noir, gris clair, gris sombre),
+                      colonne de 1000 px, police Open Sans (Google Fonts), liens verts au survol
+assets/js/site.js     langue, recherche de l'aide, visionneuse, numéro de version
 assets/img/           captures et logo, repris du dépôt reka
-assets/vendor/        three.js 0.170.0 et RoomEnvironment (licence MIT, voir three-LICENSE.txt)
-assets/fonts/         Inter et Unbounded (licence OFL, voir les fichiers *-OFL.txt)
 ```
 
 ## Voir le site en local
@@ -40,15 +36,8 @@ Pour un domaine personnalisé, renseigne-le dans le même écran (GitHub crée a
 - **Rubrique d'aide** : une `<section class="doc-section" id="…">` dans `help.html`, plus son lien
   dans le sommaire (`<aside class="toc">`). `data-keywords` ajoute des mots pour la recherche.
 - **Question fréquente** : un `<details class="faq" id="faq-…">` dans la rubrique `#depannage`.
-- **Mini-console de l'accueil** : les strips, leurs niveaux de départ et le signal simulé sont en haut
-  de la partie « Mini-console interactive » de `assets/js/fx.js`. Aucun son n'est joué.
-- **Micro 3D** : le modèle est construit pièce par pièce dans `assets/js/mic.js` (tête, capsule, corps,
-  fiche XLR, câble) ; les quatre étapes du texte suivent le défilement. Sans WebGL ou avec les animations
-  réduites, la page affiche `assets/img/mic.webp`. Pour la régénérer après un changement du modèle,
-  ouvre la page, fais défiler jusqu'au micro et lance `__reka_mic_snapshot(900, 1200)` dans la console.
 - **Captures** : remplace les fichiers de `assets/img/` en gardant les mêmes noms et dimensions.
-- **Thèmes de la page d'accueil** : les pastilles sous la capture changent la capture
-  (`assets/img/theme-<nom>.webp`) et les couleurs du site (`html[data-theme="<nom>"]` dans `style.css`).
+- **En-tête et pied de page** : identiques dans `index.html` et `help.html`, à modifier aux deux endroits.
 
 Le contenu vient du `README.md`, de `reaper_mixer/README.md` et de `reaper_mixer/NOUVEAUTES.md` du dépôt
 `reka` : à mettre à jour ici quand ils changent.
