@@ -37,6 +37,8 @@ Pour un domaine personnalisé, renseigne-le dans le même écran (GitHub crée a
   dans le sommaire (`<aside class="toc">`). `data-keywords` ajoute des mots pour la recherche.
 - **Question fréquente** : un `<details class="faq" id="faq-…">` dans la rubrique `#depannage`.
 - **Captures** : remplace les fichiers de `assets/img/` en gardant les mêmes noms et dimensions.
+- **Après un changement du CSS ou du JS** : augmente le `?v=` de `style.css` et `site.js` dans les trois pages
+  (`index.html`, `help.html`, `404.html`), sinon les navigateurs gardent l'ancien fichier jusqu'à 10 minutes.
 - **En-tête et pied de page** : identiques dans `index.html` et `help.html`, à modifier aux deux endroits.
 
 Le contenu vient du `README.md`, de `reaper_mixer/README.md` et de `reaper_mixer/NOUVEAUTES.md` du dépôt
