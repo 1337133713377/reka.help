@@ -106,6 +106,11 @@ li.bullet { font-size: 13px; margin-top: 7px; }
 
 .hero-shot { display: block; margin: 0 auto; }
 .hero-shot img { margin: 0 auto; }
+.hero-duo { display: flex; gap: 16px; align-items: center; justify-content: center; }
+.hero-duo .hero-shot { margin: 0; min-width: 0; }
+.hero-duo .hero-shot:first-child { flex: 0 1 44%; }
+.hero-duo .hero-shot:last-child { flex: 0 1 56%; }
+.hero-duo .hero-shot img { width: 100%; height: auto; }
 
 .intro { display: flex; gap: 40px; }
 .intro > div { flex: 1; }
@@ -261,6 +266,8 @@ mark { background: var(--green); color: #000; }
   .footitem { width: 50%; }
 }
 @media (max-width: 760px) {
+  .hero-duo { flex-direction: column; }
+  .hero-duo .hero-shot:first-child, .hero-duo .hero-shot:last-child { flex: none; width: 100%; }
   .intro, .feat, .help-layout, .support { flex-direction: column; }
   .feat .pic, .feat .pic img { flex: none; width: 100%; }
   .feat.noimg .txt { padding-left: 0; }
