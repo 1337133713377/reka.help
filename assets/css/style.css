@@ -274,3 +274,9 @@ mark { background: var(--green); color: #000; }
   .boxes, .themes-grid, .quick { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Écran Pulse et styles d'interface (accueil) ---------- */
+
+.pulse-shot, .gallery-shot { margin: 16px 0 20px; }
+.black .themes-grid figcaption b, .dark .themes-grid figcaption b { color: #fff; }
+.light .cols2 p b { color: #000; }

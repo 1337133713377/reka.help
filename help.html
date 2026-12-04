@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-fr="Aide REKA — Installation, réglages et dépannage" data-en="REKA Help — Setup, settings and troubleshooting">Aide REKA — Installation, réglages et dépannage</title>
 <meta name="description"
-  content="Le centre d'aide de REKA : installation, premier lancement, effets, routing, moteurs d'effets, Discord, sauvegarde et dépannage."
-  data-fr="Le centre d'aide de REKA : installation, premier lancement, effets, routing, moteurs d'effets, Discord, sauvegarde et dépannage."
-  data-en="The REKA help center: installation, first launch, effects, routing, effects engines, Discord, backup and troubleshooting.">
+  content="Le centre d'aide de REKA : installation, premier lancement, effets, routing, écran Pulse, spectre, écoute au casque, styles d'interface, moteurs d'effets, Discord, sauvegarde et dépannage."
+  data-fr="Le centre d'aide de REKA : installation, premier lancement, effets, routing, écran Pulse, spectre, écoute au casque, styles d'interface, moteurs d'effets, Discord, sauvegarde et dépannage."
+  data-en="The REKA help center: installation, first launch, effects, routing, Pulse screen, spectrum, headphone listening, interface styles, effects engines, Discord, backup and troubleshooting.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aide REKA">
@@ -54,10 +54,12 @@
       <details class="hdrlink headermenu">
         <summary>
           <div class="hdrtop"><span lang="fr">Ressources</span><span lang="en">Resources</span></div>
-          <div class="hdrbottom"><span lang="fr">fonctions, thèmes, moteurs</span><span lang="en">features, themes, engines</span></div>
+          <div class="hdrbottom"><span lang="fr">fonctions, Pulse, thèmes, moteurs</span><span lang="en">features, Pulse, themes, engines</span></div>
         </summary>
         <div class="menu">
           <a href="./#fonctions"><span lang="fr">Fonctions</span><span lang="en">Features</span></a>
+          <a href="./#pulse"><span lang="fr">Écran Pulse</span><span lang="en">Pulse screen</span></a>
+          <a href="./#interface"><span lang="fr">Styles d'interface</span><span lang="en">Interface styles</span></a>
           <a href="./#themes"><span lang="fr">Thèmes</span><span lang="en">Themes</span></a>
           <a href="./#moteurs"><span lang="fr">Moteurs d'effets</span><span lang="en">Effects engines</span></a>
           <a href="./#demarrer"><span lang="fr">Démarrer en 3 étapes</span><span lang="en">Get started in 3 steps</span></a>
@@ -89,8 +91,8 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
         <label class="visually-hidden" for="help-search"><span lang="fr">Chercher dans l'aide</span><span lang="en">Search the help</span></label>
         <input id="help-search" type="search" autocomplete="off" spellcheck="false"
-               placeholder="Chercher : craque, ASIO, Discord, tampon…"
-               data-ph-fr="Chercher : craque, ASIO, Discord, tampon…"
+               placeholder="Chercher : craque, ASIO, Discord, tampon…"
+               data-ph-fr="Chercher : craque, ASIO, Discord, tampon…"
                data-ph-en="Search: crackle, ASIO, Discord, buffer…">
       </div>
       <div class="search-status" role="status" aria-live="polite"></div>
@@ -130,14 +132,18 @@
         <li><a href="#effets"><span lang="fr">Effets</span><span lang="en">Effects</span></a></li>
         <li><a href="#routing"><span lang="fr">Routing et canaux</span><span lang="en">Routing and channels</span></a></li>
         <li><a href="#intellipan">Intellipan</a></li>
+        <li><a href="#spectre"><span lang="fr">Spectre</span><span lang="en">Spectrum</span></a></li>
         <li><a href="#apps"><span lang="fr">Volume par application</span><span lang="en">Per-app volume</span></a></li>
         <li><a href="#master">Master</a></li>
+        <li><a href="#pulse"><span lang="fr">Écran Pulse</span><span lang="en">Pulse screen</span></a></li>
       </ol>
       <h2><span lang="fr">Réglages</span><span lang="en">Settings</span></h2>
       <ol>
         <li><a href="#audio"><span lang="fr">Entrées, sorties, délai</span><span lang="en">Inputs, outputs, delay</span></a></li>
+        <li><a href="#ecoute"><span lang="fr">Écoute au casque</span><span lang="en">Headphone listening</span></a></li>
         <li><a href="#moteurs"><span lang="fr">Moteurs d'effets</span><span lang="en">Effects engines</span></a></li>
         <li><a href="#projets"><span lang="fr">Projets REAPER</span><span lang="en">REAPER projects</span></a></li>
+        <li><a href="#interface"><span lang="fr">Styles d'interface</span><span lang="en">Interface styles</span></a></li>
         <li><a href="#apparence"><span lang="fr">Thèmes et couleurs</span><span lang="en">Themes and colors</span></a></li>
         <li><a href="#discord">Discord</a></li>
         <li><a href="#sauvegarde"><span lang="fr">Export et import</span><span lang="en">Export and import</span></a></li>
@@ -182,7 +188,7 @@
           <h3>Télécharger et lancer</h3>
           <ol>
             <li><a href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe">Télécharge <code>REKA.exe</code></a>. C'est un seul fichier : il n'y a rien à installer, range-le où tu veux.</li>
-            <li>Ouvre-le. Si Windows affiche « Windows a protégé votre ordinateur », clique sur <strong>Informations complémentaires</strong>, puis <strong>Exécuter quand même</strong> : <code>REKA.exe</code> n'est pas signé numériquement, SmartScreen prévient donc au premier lancement.</li>
+            <li>Ouvre-le. Si Windows affiche « Windows a protégé votre ordinateur », clique sur <strong>Informations complémentaires</strong>, puis <strong>Exécuter quand même</strong> : <code>REKA.exe</code> n'est pas signé numériquement, SmartScreen prévient donc au premier lancement.</li>
             <li>Suis le <a href="#premier-lancement">premier lancement</a>.</li>
           </ol>
 
@@ -219,6 +225,7 @@
 
         <div lang="fr">
           <p>Au premier lancement, REKA affiche un <strong>menu de sélection</strong> : ton édition de Voicemeeter (Potato ou Banana) et l'application qui applique les effets. Chaque choix indique s'il est installé sur ton PC et le délai qu'il ajoute à la voix. Tu retrouves ce menu dans ⚙ → <strong>Général</strong>, ou en lançant <code>REKA.exe --setup</code>.</p>
+          <p>REKA demande ensuite ton <strong>écran principal</strong> : la <strong>console REKA</strong> (les strips côte à côte et le Master) ou l'<a href="#pulse">écran Pulse</a> (tout sur une page, routing en câbles). Tu en changes quand tu veux.</p>
 
           <h3>Faire passer le son par les effets (REAPER)</h3>
           <p>Les effets s'appliquent grâce à l'<strong>insert</strong> de Voicemeeter : chaque strip envoie son son à REAPER, qui le renvoie traité. Il y a une seule chose à régler, une seule fois :</p>
@@ -236,6 +243,7 @@
 
         <div lang="en">
           <p>On first launch REKA shows a <strong>selection menu</strong>: your Voicemeeter edition (Potato or Banana) and the application that applies the effects. Each choice tells you whether it is installed on your PC and how much delay it adds to your voice. You can get back to it in ⚙ → <strong>Général</strong> (general), or by running <code>REKA.exe --setup</code>.</p>
+          <p>REKA then asks for your <strong>main screen</strong>: the <strong>REKA console</strong> (strips side by side and the Master) or the <a href="#pulse">Pulse screen</a> (everything on one page, routing with cables). You can switch whenever you like.</p>
 
           <h3>Getting sound through the effects (REAPER)</h3>
           <p>Effects are applied through Voicemeeter's <strong>insert</strong>: each strip sends its sound to REAPER, which sends it back processed. There is one thing to set, once:</p>
@@ -259,8 +267,8 @@
         <figure class="shot">
           <button class="zoom" type="button" data-full="assets/img/console.webp" aria-label="Agrandir" data-label-fr="Agrandir la capture" data-label-en="Enlarge the screenshot">
             <img src="assets/img/console-1034.webp" width="1034" height="860" loading="lazy"
-                 alt="La console REKA : six strips et le panneau Master"
-                 data-alt-fr="La console REKA : six strips et le panneau Master"
+                 alt="La console REKA : six strips et le panneau Master"
+                 data-alt-fr="La console REKA : six strips et le panneau Master"
                  data-alt-en="The REKA console: six strips and the Master panel">
           </button>
           <figcaption>
@@ -296,12 +304,16 @@
                 <td><span lang="fr">Double-clic ou clic droit = renommer (renomme aussi la piste REAPER). Tous les noms d'un coup : ⚙ → <strong>Canaux</strong>.</span><span lang="en">Double-click or right-click = rename (also renames the REAPER track). All names at once: ⚙ → <strong>Canaux</strong> (channels).</span></td></tr>
               <tr><th scope="row"><span lang="fr">Knob Casque</span><span lang="en">Casque knob</span></th>
                 <td><span lang="fr">Volume du casque (bus A1), par pas de 0,5 dB. Double-clic = 0 dB.</span><span lang="en">Headphone volume (bus A1), in 0.5 dB steps. Double-click = 0 dB.</span></td></tr>
+              <tr><th scope="row"><span lang="fr">Pastilles EQ / 3D</span><span lang="en">EQ / 3D pills</span></th>
+                <td><span lang="fr">Sous le knob Casque : allument ou éteignent l'<a href="#ecoute">égalisation du casque</a> et le son surround virtuel.</span><span lang="en">Under the Casque knob: switch the <a href="#ecoute">headphone EQ</a> and virtual surround sound on or off.</span></td></tr>
+              <tr><th scope="row"><span lang="fr">Pill Écran Pulse</span><span lang="en">Écran Pulse pill</span></th>
+                <td><span lang="fr">Dans le Master : passe à l'<a href="#pulse">écran Pulse</a>.</span><span lang="en">In the Master: switches to the <a href="#pulse">Pulse screen</a>.</span></td></tr>
               <tr><th scope="row">Voicemeeter / REAPER</th>
                 <td><span lang="fr">Affiche la fenêtre du moteur au premier plan ; re-clic = la recacher. Ne la ferme pas avec la croix : le son ou les effets s'arrêteraient.</span><span lang="en">Brings the engine's window to the front; click again to hide it. Don't close it with the X: sound or effects would stop.</span></td></tr>
               <tr><th scope="row">–</th>
                 <td><span lang="fr">Réduire REKA dans la barre des tâches, ou près de l'horloge si l'option est activée.</span><span lang="en">Minimize REKA to the taskbar, or next to the clock if the option is on.</span></td></tr>
               <tr><th scope="row">⚙</th>
-                <td><span lang="fr">Les réglages : Général, Canaux, Audio, Apparence, Couleurs, Discord, À propos.</span><span lang="en">Settings: Général (general), Canaux (channels), Audio, Apparence (appearance), Couleurs (colors), Discord, À propos (about).</span></td></tr>
+                <td><span lang="fr">Les réglages : Général, Canaux, Audio, Écoute, Interface, Apparence, Couleurs, Discord, À propos.</span><span lang="en">Settings: Général (general), Canaux (channels), Audio, Écoute (listening), Interface, Apparence (appearance), Couleurs (colors), Discord, À propos (about).</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -338,7 +350,7 @@
           </ul>
 
           <h3>Le délai ajouté à ta voix</h3>
-          <p>Chaque strip affiche à côté de <em>Effets</em> le délai ajouté par ses plugins actifs, par exemple <span class="num">+2.5 ms</span> ; il passe en ambre au-delà de 3 ms. Un <strong>point ambre</strong> sur un plugin signale un plugin à anticipation (limiteur, égaliseur en phase linéaire…) : sur le micro, préfère son mode « zéro latence ».</p>
+          <p>Chaque strip affiche à côté de <em>Effets</em> le délai ajouté par ses plugins actifs, par exemple <span class="num">+2.5 ms</span> ; il passe en ambre au-delà de 3 ms. Un <strong>point ambre</strong> sur un plugin signale un plugin à anticipation (limiteur, égaliseur en phase linéaire…) : sur le micro, préfère son mode « zéro latence ».</p>
 
           <h3>Savoir ce que coûte un plugin</h3>
           <p>REAPER ne donne pas la charge plugin par plugin. Pour un plugin précis : <strong>clic droit sur l'effet → Mesurer sa charge CPU</strong>. REKA mesure le moteur avec le plugin, puis sans (il est désactivé environ 3 secondes, puis réactivé) et affiche la différence, rappelée ensuite au survol de l'effet.</p>
@@ -461,6 +473,39 @@
         </div>
       </section>
 
+      <!-- ============ Spectre ============ -->
+      <section class="doc-section" id="spectre" data-keywords="spectre spectrum analyseur analyzer fft frequence frequency graves aigus bass treble jsfx">
+        <h2><span lang="fr">Analyseur de spectre</span><span lang="en">Spectrum analyzer</span> <a class="anchor" href="#spectre" aria-hidden="true" tabindex="-1">#</a></h2>
+
+        <figure class="shot" style="max-width:520px">
+          <button class="zoom" type="button" aria-label="Agrandir" data-label-fr="Agrandir la capture" data-label-en="Enlarge the screenshot">
+            <img src="assets/img/spectre.webp" width="862" height="582" loading="lazy"
+                 alt="Un analyseur de spectre sous l'Intellipan de trois strips"
+                 data-alt-fr="Un analyseur de spectre sous l'Intellipan de trois strips"
+                 data-alt-en="A spectrum analyzer under the Intellipan of three strips">
+          </button>
+        </figure>
+
+        <div lang="fr">
+          <p>⚙ → <strong>Interface</strong> → <em>Spectre</em> : sous chaque Intellipan (ou à côté du fader quand les strips sont en lignes), le son de la strip <strong>après ses effets</strong>, des graves (à gauche) aux aigus, en barres qui retombent doucement avec un chapeau sur les crêtes. Pratique pour voir ce que fait ton égaliseur, ou si ton micro capte trop de grave.</p>
+          <ul>
+            <li><strong>Avec REAPER</strong> : REKA installe l'effet « REKA Spectrum » et le place tout seul <strong>en dernier</strong> sur la piste de chaque strip, après tous ses effets. Il laisse passer le son tel quel, sans latence, et n'apparaît pas dans la liste des effets de REKA. Il est retiré quand l'analyseur s'éteint.</li>
+            <li><strong>Avec le moteur REKA (intégré)</strong> : le moteur calcule lui-même le spectre de chaque strip.</li>
+            <li>Avec FL Studio, Equalizer APO ou sans moteur d'effets, la case est grisée.</li>
+          </ul>
+          <p>Sur l'<a href="#pulse">écran Pulse</a>, le spectre prend place dans chaque ligne, entre les VST et le volume : c'est le même réglage pour les deux écrans. Il ne change rien au son et se met en pause quand la fenêtre est réduite. Si la chaîne d'une strip est en bypass (badge FX), elle n'est plus analysée.</p>
+        </div>
+        <div lang="en">
+          <p>⚙ → <strong>Interface</strong> → <em>Spectre</em> (spectrum): under each Intellipan (or next to the fader when strips are in rows), the strip's sound <strong>after its effects</strong>, from lows (on the left) to highs, in bars that fall back gently with a cap on the peaks. Handy to see what your EQ is doing, or whether your mic picks up too much low end.</p>
+          <ul>
+            <li><strong>With REAPER</strong>: REKA installs the “REKA Spectrum” effect and places it <strong>last</strong> on each strip's track, after all its effects. It lets the sound through untouched, with no latency, and doesn't show in REKA's effects list. It is removed when the analyzer is turned off.</li>
+            <li><strong>With the REKA (built-in) engine</strong>: the engine computes each strip's spectrum itself.</li>
+            <li>With FL Studio, Equalizer APO or no effects engine, the checkbox is greyed out.</li>
+          </ul>
+          <p>On the <a href="#pulse">Pulse screen</a>, the spectrum sits in each row, between the VSTs and the volume: it's the same setting for both screens. It changes nothing in the sound and pauses while the window is minimized. If a strip's chain is bypassed (FX badge), it is no longer analyzed.</p>
+        </div>
+      </section>
+
       <!-- ============ Apps ============ -->
       <section class="doc-section" id="apps" data-keywords="application volume spotify jeu game navigateur browser mixer melangeur">
         <h2><span lang="fr">Volume par application</span><span lang="en">Per-app volume</span> <a class="anchor" href="#apps" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -481,14 +526,14 @@
       </section>
 
       <!-- ============ Master ============ -->
-      <section class="doc-section" id="master" data-keywords="connexion connection cpu gpu casque headphones musique music media pochette cover">
+      <section class="doc-section" id="master" data-keywords="connexion connection cpu gpu casque headphones musique music media pochette cover eq 3d pulse">
         <h2>Master <a class="anchor" href="#master" aria-hidden="true" tabindex="-1">#</a></h2>
 
         <figure class="shot narrow">
           <button class="zoom" type="button" aria-label="Agrandir" data-label-fr="Agrandir la capture" data-label-en="Enlarge the screenshot">
             <img src="assets/img/master.webp" width="300" height="676" loading="lazy"
-                 alt="Le haut du Master : connexion, projet, moteurs, jauges CPU et GPU, knob du casque"
-                 data-alt-fr="Le haut du Master : connexion, projet, moteurs, jauges CPU et GPU, knob du casque"
+                 alt="Le haut du Master : connexion, projet, moteurs, jauges CPU et GPU, knob du casque"
+                 data-alt-fr="Le haut du Master : connexion, projet, moteurs, jauges CPU et GPU, knob du casque"
                  data-alt-en="Top of the Master panel: connection badge, project, engines, CPU and GPU gauges, headphone knob">
           </button>
         </figure>
@@ -498,7 +543,8 @@
             <li><strong>Badge de connexion</strong> : vert, tout répond ; rouge, le moteur d'effets ou Voicemeeter ne répond plus.</li>
             <li><strong>Projet</strong> : le projet REAPER ouvert ; clique pour en changer. Avec FL Studio ou Equalizer APO, le bouton l'ouvre.</li>
             <li><strong>Voicemeeter / REAPER</strong> : affiche la fenêtre du moteur, re-clic pour la recacher.</li>
-            <li><strong>Casque</strong> : le volume du bus A1.</li>
+            <li><strong>Casque</strong> : le volume du bus A1, et dessous les pastilles <strong>EQ</strong> et <strong>3D</strong> de l'<a href="#ecoute">écoute au casque</a>.</li>
+            <li><strong>Écran Pulse</strong> : passe à l'<a href="#pulse">écran Pulse</a> en un clic.</li>
           </ul>
 
           <h3>Charge CPU et GPU</h3>
@@ -515,7 +561,8 @@
             <li><strong>Connection badge</strong>: green, everything responds; red, the effects engine or Voicemeeter has stopped responding.</li>
             <li><strong>Projet</strong> (project): the open REAPER project; click to switch. With FL Studio or Equalizer APO, the button opens it.</li>
             <li><strong>Voicemeeter / REAPER</strong>: show the engine's window, click again to hide it.</li>
-            <li><strong>Casque</strong> (headphones): the volume of bus A1.</li>
+            <li><strong>Casque</strong> (headphones): the volume of bus A1, with the <strong>EQ</strong> and <strong>3D</strong> pills of <a href="#ecoute">headphone listening</a> underneath.</li>
+            <li><strong>Écran Pulse</strong> (Pulse screen): switches to the <a href="#pulse">Pulse screen</a> in one click.</li>
           </ul>
 
           <h3>CPU and GPU load</h3>
@@ -528,6 +575,86 @@
         </div>
       </section>
 
+      <!-- ============ Écran Pulse ============ -->
+      <section class="doc-section" id="pulse" data-keywords="pulse voiceconnector ecran screen vue view cables routing presets journal log solo tout couper wallpaper fond">
+        <h2><span lang="fr">Écran Pulse</span><span lang="en">The Pulse screen</span> <a class="anchor" href="#pulse" aria-hidden="true" tabindex="-1">#</a></h2>
+
+        <figure class="shot">
+          <button class="zoom" type="button" data-full="assets/img/ecran-pulse.webp" aria-label="Agrandir" data-label-fr="Agrandir la capture" data-label-en="Enlarge the screenshot">
+            <img src="assets/img/ecran-pulse-1000.webp" width="1000" height="625" loading="lazy"
+                 alt="L'écran Pulse : une ligne par entrée avec ses VST, son fader et son VU-mètre, reliée aux sorties par des câbles"
+                 data-alt-fr="L'écran Pulse : une ligne par entrée avec ses VST, son fader et son VU-mètre, reliée aux sorties par des câbles"
+                 data-alt-en="The Pulse screen: one row per input with its VSTs, fader and VU meter, wired to the outputs with cables">
+          </button>
+          <figcaption>
+            <span lang="fr">À gauche les entrées, à droite les sorties, reliées par des câbles. Tout à droite : l'entrée sélectionnée et le journal.</span>
+            <span lang="en">Inputs on the left, outputs on the right, wired with cables. Far right: the selected input and the log.</span>
+          </figcaption>
+        </figure>
+
+        <div lang="fr">
+          <p>Au premier lancement, après le choix des moteurs, REKA demande ton écran principal : la <strong>console REKA</strong> (les strips côte à côte et le Master, avec les styles et les thèmes) ou l'<strong>écran Pulse</strong>, repris de VoiceConnector. Pulse met tout sur une page, dans le style de REKA : même thème, mêmes couleurs, même police, mêmes arrondis et même fond d'écran que la console.</p>
+
+          <h3>Une ligne par entrée</h3>
+          <p>Comme le style Cantabile de la console : nom, <strong>Muet</strong> et <strong>Solo</strong>, puis <strong>ses VST</strong>, les mêmes pills que dans la console (clic = fenêtre du plugin, clic droit = bypass, supprimer ou mesurer, glisser = déplacer ou copier, « + » = ajouter, badge FX = toute la chaîne), puis le fader et le VU-mètre stéréo couchés. La ligne du casque montre l'égaliseur animé. Avec l'<a href="#spectre">analyseur de spectre</a>, chaque ligne montre aussi le spectre de l'entrée, entre ses VST et son volume.</p>
+          <p>Le Solo coupe les autres entrées et rétablit leur état d'avant quand tu en sors.</p>
+
+          <h3>Routing en câbles</h3>
+          <ul>
+            <li>Les entrées à gauche, les sorties à droite : <strong>Monitor</strong>, <strong>Mic Out</strong>, <strong>Discord</strong> et <strong>Obs</strong>.</li>
+            <li>Glisse le rond d'une entrée vers une sortie pour l'y envoyer ; clique sur un câble pour le couper.</li>
+            <li>Trait plein = sortie physique (bus A) ; tirets = sortie virtuelle (bus B) ; pointillés ambre = entrée virtuelle vers un bus B, avec un risque d'écho.</li>
+            <li>Clique sur une ligne : ses envois et sa position se règlent à droite, dans <strong>Entrée sélectionnée</strong>.</li>
+            <li>Chaque câble a la couleur du knob d'envoi de la console (⚙ → <strong>Couleurs</strong>, par canal ou pour toute la console) ; le fader, le VU-mètre, le Muet, le nom et le fond de chaque entrée aussi.</li>
+          </ul>
+
+          <h3>Le reste de la page</h3>
+          <ul>
+            <li><strong>Journal</strong> : tout ce que tu fais, avec l'heure. Au lancement, le logo REKA s'y dessine en ASCII, avec un reflet et une onde qui défile (l'image finale seulement si les animations sont coupées).</li>
+            <li>Onglet <strong>Effets</strong> : toutes les chaînes de plugins, avec un filtre.</li>
+            <li>En haut : <strong>Presets</strong> (enregistrer et rappeler l'état de la console), <strong>Redémarrer</strong> (le moteur audio de Voicemeeter), <strong>Tout couper</strong> et <strong>Console REKA</strong>.</li>
+            <li>Onglet <strong>Réglages</strong> : une page avec recherche (moteurs, noms des entrées, thème et couleurs, fond d'écran, opacité, zone de notification…). <em>Thème et couleurs</em> ouvre les onglets Apparence et Couleurs de la console : un seul réglage pour les deux écrans.</li>
+          </ul>
+
+          <h3>Changer d'écran</h3>
+          <p>À chaud, quand tu veux : ⚙ → <strong>Interface</strong> → <em>Écran principal</em> sur la console, <strong>Réglages</strong> → <em>Écran principal</em> sur Pulse. La pill <strong>Écran Pulse</strong> du Master et le bouton <strong>Console REKA</strong> de Pulse y mènent aussi en un clic. L'écran choisi est retenu ; la case <em>Me demander l'écran à chaque démarrage</em> repose la question à chaque lancement. <code>REKA.exe --view pulse</code> (ou <code>console</code>) saute la question.</p>
+          <div class="note">
+            <p>La console reste chargée derrière l'écran Pulse : les deux suivent le même Voicemeeter, en direct. REKA n'a ni compresseur ni gate : Pulse ne les affiche donc pas.</p>
+          </div>
+        </div>
+
+        <div lang="en">
+          <p>On first launch, after choosing the engines, REKA asks for your main screen: the <strong>REKA console</strong> (strips side by side and the Master, with styles and themes) or the <strong>Pulse screen</strong>, taken from VoiceConnector. Pulse puts everything on one page, in REKA's style: same theme, colors, font, rounded corners and wallpaper as the console.</p>
+
+          <h3>One row per input</h3>
+          <p>Like the console's Cantabile style: name, <strong>Muet</strong> (mute) and <strong>Solo</strong>, then <strong>its VSTs</strong>, the same pills as in the console (click = plugin window, right-click = bypass, remove or measure, drag = move or copy, “+” = add, FX badge = the whole chain), then the fader and stereo VU meter lying flat. The headphone row shows the animated equalizer. With the <a href="#spectre">spectrum analyzer</a>, each row also shows the input's spectrum, between its VSTs and its volume.</p>
+          <p>Solo mutes the other inputs and restores their previous state when you leave it.</p>
+
+          <h3>Routing with cables</h3>
+          <ul>
+            <li>Inputs on the left, outputs on the right: <strong>Monitor</strong>, <strong>Mic Out</strong>, <strong>Discord</strong> and <strong>Obs</strong>.</li>
+            <li>Drag an input's dot onto an output to send it there; click a cable to cut it.</li>
+            <li>Solid line = physical output (bus A); dashes = virtual output (bus B); amber dots = virtual input to a B bus, with a risk of echo.</li>
+            <li>Click a row: its sends and position are set on the right, under <strong>Entrée sélectionnée</strong> (selected input).</li>
+            <li>Every cable takes the color of the console's send knob (⚙ → <strong>Couleurs</strong>, per channel or for the whole console); so do each input's fader, VU meter, mute, name and background.</li>
+          </ul>
+
+          <h3>The rest of the page</h3>
+          <ul>
+            <li><strong>Journal</strong> (log): everything you do, timestamped. At launch the REKA logo draws itself there in ASCII, with a shine and a scrolling wave (just the final picture if animations are off).</li>
+            <li><strong>Effets</strong> (effects) tab: every plugin chain, with a filter.</li>
+            <li>At the top: <strong>Presets</strong> (save and recall the console's state), <strong>Redémarrer</strong> (restart Voicemeeter's audio engine), <strong>Tout couper</strong> (mute all) and <strong>Console REKA</strong>.</li>
+            <li><strong>Réglages</strong> (settings) tab: a page with search (engines, input names, theme and colors, wallpaper, opacity, notification area…). <em>Thème et couleurs</em> (theme and colors) opens the console's Apparence and Couleurs tabs: one setting for both screens.</li>
+          </ul>
+
+          <h3>Switching screens</h3>
+          <p>On the fly, whenever you like: ⚙ → <strong>Interface</strong> → <em>Écran principal</em> (main screen) on the console, <strong>Réglages</strong> → <em>Écran principal</em> on Pulse. The Master's <strong>Écran Pulse</strong> pill and Pulse's <strong>Console REKA</strong> button get you there in one click too. The chosen screen is remembered; the <em>Me demander l'écran à chaque démarrage</em> (ask me for the screen at each startup) checkbox brings the question back at every launch. <code>REKA.exe --view pulse</code> (or <code>console</code>) skips the question.</p>
+          <div class="note">
+            <p>The console stays loaded behind the Pulse screen: both follow the same Voicemeeter, live. REKA has no compressor or gate, so Pulse doesn't show any.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ Audio ============ -->
       <section class="doc-section" id="audio" data-keywords="wdm mme ks asio peripherique device micro carte son sound card tampon buffer latence latency">
         <h2><span lang="fr">Entrées, sorties et délai de la voix</span><span lang="en">Inputs, outputs and voice delay</span> <a class="anchor" href="#audio" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -535,8 +662,8 @@
         <figure class="shot">
           <button class="zoom" type="button" aria-label="Agrandir" data-label-fr="Agrandir la capture" data-label-en="Enlarge the screenshot">
             <img src="assets/img/reglages-audio.webp" width="1240" height="1060" loading="lazy"
-                 alt="Réglages, onglet Audio : le périphérique de chaque entrée et de chaque sortie"
-                 data-alt-fr="Réglages, onglet Audio : le périphérique de chaque entrée et de chaque sortie"
+                 alt="Réglages, onglet Audio : le périphérique de chaque entrée et de chaque sortie"
+                 data-alt-fr="Réglages, onglet Audio : le périphérique de chaque entrée et de chaque sortie"
                  data-alt-en="Settings, Audio tab: the device for each input and each output">
           </button>
         </figure>
@@ -577,6 +704,55 @@
             <li>But more CPU: if the sound crackles, go back up one notch.</li>
             <li>The fastest engine with effects is <strong>Equalizer APO</strong> (no round trip through the insert); without effects, <strong>Aucun</strong> (none).</li>
           </ul>
+        </div>
+      </section>
+
+      <!-- ============ Écoute ============ -->
+      <section class="doc-section" id="ecoute" data-keywords="ecoute listening casque headphones autoeq eq egalisation equalization surround 7.1 3d virtuel virtual hrtf piece room parametriceq">
+        <h2><span lang="fr">Écoute au casque</span><span lang="en">Headphone listening</span> <a class="anchor" href="#ecoute" aria-hidden="true" tabindex="-1">#</a></h2>
+        <div lang="fr">
+          <p>Deux traitements pour ce que <strong>tu entends</strong>, réglés dans ⚙ → <strong>Écoute</strong> et allumés d'un clic par les pastilles <strong>EQ</strong> et <strong>3D</strong> sous le knob Casque du Master. Ils s'appliquent au bus du casque, quel que soit le moteur d'effets, et coûtent moins de 1 % d'un cœur du processeur.</p>
+
+          <h3>Égalisation du casque</h3>
+          <ol>
+            <li>Coche <em>Corriger la courbe de mon casque</em>.</li>
+            <li>Tape le modèle de ton casque (<em>HD 600</em>, <em>DT 770</em>, <em>Arctis Nova</em>…) et clique sur <strong>Rechercher</strong>. REKA cherche parmi des milliers de casques et d'écouteurs mesurés par la communauté <a href="https://github.com/jaakkopasanen/AutoEq" rel="noopener">AutoEQ</a>.</li>
+            <li><strong>Utiliser ce profil</strong> : la correction ramène ton casque vers un son neutre. Sa courbe s'affiche (20 Hz – 20 kHz, ±12 dB, préampli compris).</li>
+          </ol>
+          <p>Rien ne correspond ? Essaie juste la marque ou une partie du nom. <strong>Importer un fichier…</strong> accepte aussi un <code>ParametricEQ.txt</code> ou une config Equalizer APO. <strong>Retirer le profil</strong> rend le son du casque d'origine.</p>
+
+          <h3>Son surround virtuel</h3>
+          <p>Coche <em>Entendre le son autour de moi (7.1 virtuel)</em> : chaque canal du son devient une <strong>enceinte placée autour de toi</strong>. Les pas derrière toi s'entendent derrière, les dialogues devant. En stéréo, le son sort de deux enceintes face à toi au lieu du milieu de ta tête.</p>
+          <ul>
+            <li><strong>Pièce</strong> : aucune (casque sec), salon ou cinéma.</li>
+            <li><strong>Taille de tête</strong> : petite, moyenne ou grande. Si l'effet ne te convainc pas, essaies-en une autre : chacun entend différemment.</li>
+            <li><strong>Intensité</strong> : de 0 à 100 %.</li>
+          </ul>
+          <div class="note">
+            <p>Pour le vrai 7.1 des jeux : <em>Paramètres son de Windows</em> → <strong>Voicemeeter Input</strong> → <em>Configurer</em> → <strong>7.1 Surround</strong>.</p>
+          </div>
+        </div>
+        <div lang="en">
+          <p>Two kinds of processing for what <strong>you hear</strong>, set in ⚙ → <strong>Écoute</strong> (listening) and switched on in one click by the <strong>EQ</strong> and <strong>3D</strong> pills under the Master's Casque (headphones) knob. They apply to the headphone bus, whatever the effects engine, and cost less than 1% of one CPU core.</p>
+
+          <h3>Headphone EQ</h3>
+          <ol>
+            <li>Tick <em>Corriger la courbe de mon casque</em> (correct my headphones' curve).</li>
+            <li>Type your headphone model (<em>HD 600</em>, <em>DT 770</em>, <em>Arctis Nova</em>…) and click <strong>Rechercher</strong> (search). REKA looks among thousands of headphones and earbuds measured by the <a href="https://github.com/jaakkopasanen/AutoEq" rel="noopener">AutoEQ</a> community.</li>
+            <li><strong>Utiliser ce profil</strong> (use this profile): the correction brings your headphones towards a neutral sound. Its curve is shown (20 Hz – 20 kHz, ±12 dB, preamp included).</li>
+          </ol>
+          <p>Nothing matches? Try just the brand or part of the name. <strong>Importer un fichier…</strong> (import a file) also accepts a <code>ParametricEQ.txt</code> or an Equalizer APO config. <strong>Retirer le profil</strong> (remove the profile) gives you back your headphones' original sound.</p>
+
+          <h3>Virtual surround sound</h3>
+          <p>Tick <em>Entendre le son autour de moi (7.1 virtuel)</em> (hear the sound around me, virtual 7.1): every channel of the sound becomes a <strong>speaker placed around you</strong>. Footsteps behind you sound behind you, dialogue in front. In stereo, the sound comes from two speakers in front of you instead of the middle of your head.</p>
+          <ul>
+            <li><strong>Pièce</strong> (room): none (dry headphones), living room or cinema.</li>
+            <li><strong>Taille de tête</strong> (head size): small, medium or large. If the effect doesn't convince you, try another one: everyone hears differently.</li>
+            <li><strong>Intensité</strong> (intensity): from 0 to 100%.</li>
+          </ul>
+          <div class="note">
+            <p>For real 7.1 from games: <em>Windows sound settings</em> → <strong>Voicemeeter Input</strong> → <em>Configure</em> → <strong>7.1 Surround</strong>.</p>
+          </div>
         </div>
       </section>
 
@@ -704,23 +880,94 @@
         </div>
       </section>
 
+      <!-- ============ Interface ============ -->
+      <section class="doc-section" id="interface" data-keywords="interface style cantabile lecteur 2000 minimal analogique rack windows 11 tactile terminal plan pixel verre hi-fi brutaliste hud disposition layout densite density horizontal animations mixte">
+        <h2><span lang="fr">Styles d'interface</span><span lang="en">Interface styles</span> <a class="anchor" href="#interface" aria-hidden="true" tabindex="-1">#</a></h2>
+
+        <figure class="shot" style="max-width:520px">
+          <button class="zoom" type="button" aria-label="Agrandir" data-label-fr="Agrandir la capture" data-label-en="Enlarge the screenshot">
+            <img src="assets/img/reglages-interface.webp" width="1600" height="1520" loading="lazy"
+                 alt="Réglages, onglet Interface : les styles avec leur aperçu"
+                 data-alt-fr="Réglages, onglet Interface : les styles avec leur aperçu"
+                 data-alt-en="Settings, Interface tab: the styles with their preview">
+          </button>
+        </figure>
+
+        <div lang="fr">
+          <p>⚙ → <strong>Interface</strong> : ce n'est pas seulement la couleur qui change, mais la forme de toute la console. Panneaux, knobs, faders, VU-mètres, police et fond. Chaque style a un aperçu réel avant de l'appliquer.</p>
+          <ul>
+            <li><strong>REKA</strong> : le style d'origine.</li>
+            <li><strong>Cantabile</strong> : gris plats, angles nets, canaux en lignes façon rack.</li>
+            <li><strong>Lecteur 2000</strong> : métal en relief, afficheurs LCD verts, boutons chromés, égaliseur animé dans le Master.</li>
+            <li><strong>Minimal</strong> : aplats sans bordure, faders en simple barre.</li>
+            <li><strong>Console analogique</strong> : métal vissé, capuchons de couleur, VU-mètre à aiguille.</li>
+            <li><strong>Rack 19"</strong> : modules vissés, anneaux de LED, afficheurs rouges, un canal par unité.</li>
+            <li><strong>Windows 11</strong> : Mica, curseurs Fluent.</li>
+            <li><strong>Tactile</strong> : gros boutons et knobs pour écran tactile.</li>
+            <li><strong>Terminal</strong> : vert monospace, pointillés, balayage.</li>
+            <li><strong>Plan d'architecte</strong> : tout au trait blanc sur calque quadrillé.</li>
+            <li><strong>Pixel 8-bit</strong> : gros pixels sans lissage.</li>
+            <li><strong>Verre</strong> : panneaux translucides sur aurore.</li>
+            <li><strong>Hi-fi 70s</strong> : façade argentée, coffret en noyer, VU à aiguille.</li>
+            <li><strong>Brutaliste</strong> et <strong>HUD sci-fi</strong>.</li>
+          </ul>
+
+          <h3>Disposition</h3>
+          <ul>
+            <li><strong>Densité</strong> : compacte (marges resserrées), normale ou aérée.</li>
+            <li><strong>Strips</strong> : verticales (console) ou horizontales (une ligne par canal, fader et VU couchés).</li>
+            <li><strong>Animations</strong> : activées, réduites (sans pulsation ni fondu) ou désactivées.</li>
+            <li><strong>Garder mes couleurs par-dessus le style</strong> (mode mixte) : la forme du style, avec ton thème et tes couleurs des onglets Apparence et Couleurs.</li>
+          </ul>
+          <p>Choisir un style applique sa disposition conseillée (Cantabile passe en lignes, Minimal en aéré), que tu peux changer ensuite. Le même onglet règle l'<a href="#spectre">analyseur de spectre</a> et l'<a href="#pulse">écran principal</a>.</p>
+        </div>
+        <div lang="en">
+          <p>⚙ → <strong>Interface</strong>: it's not just the color that changes, but the shape of the whole console. Panels, knobs, faders, VU meters, font and background. Every style has a real preview before you apply it.</p>
+          <ul>
+            <li><strong>REKA</strong>: the original style.</li>
+            <li><strong>Cantabile</strong>: flat greys, sharp corners, channels in rows like a rack.</li>
+            <li><strong>Lecteur 2000</strong> (Player 2000): embossed metal, green LCD displays, chrome buttons, an animated equalizer in the Master.</li>
+            <li><strong>Minimal</strong>: borderless flat panels, faders as a simple bar.</li>
+            <li><strong>Console analogique</strong> (analog desk): screwed metal, colored caps, needle VU meter.</li>
+            <li><strong>Rack 19"</strong>: screwed-in modules, LED rings, red displays, one channel per unit.</li>
+            <li><strong>Windows 11</strong>: Mica, Fluent sliders.</li>
+            <li><strong>Tactile</strong> (touch): big buttons and knobs for touchscreens.</li>
+            <li><strong>Terminal</strong>: monospace green, dotted lines, scanlines.</li>
+            <li><strong>Plan d'architecte</strong> (blueprint): everything in white lines on grid tracing paper.</li>
+            <li><strong>Pixel 8-bit</strong>: big pixels, no smoothing.</li>
+            <li><strong>Verre</strong> (glass): translucent panels over an aurora.</li>
+            <li><strong>Hi-fi 70s</strong>: silver front panel, walnut cabinet, needle VU.</li>
+            <li><strong>Brutaliste</strong> (brutalist) and <strong>HUD sci-fi</strong>.</li>
+          </ul>
+
+          <h3>Layout</h3>
+          <ul>
+            <li><strong>Densité</strong> (density): compact (tighter margins), normal or airy.</li>
+            <li><strong>Strips</strong>: vertical (console) or horizontal (one row per channel, fader and VU lying flat).</li>
+            <li><strong>Animations</strong>: on, reduced (no pulsing or fading) or off.</li>
+            <li><strong>Garder mes couleurs par-dessus le style</strong> (keep my colors on top of the style, mixed mode): the style's shape, with your theme and colors from the Apparence and Couleurs tabs.</li>
+          </ul>
+          <p>Picking a style applies its recommended layout (Cantabile switches to rows, Minimal to airy), which you can change afterwards. The same tab sets the <a href="#spectre">spectrum analyzer</a> and the <a href="#pulse">main screen</a>.</p>
+        </div>
+      </section>
+
       <!-- ============ Apparence ============ -->
-      <section class="doc-section" id="apparence" data-keywords="theme couleur color fond background image police font fader vu opacite opacity tray notification">
+      <section class="doc-section" id="apparence" data-keywords="theme couleur color fond background image police font fader vu opacite opacity tray notification clair light dracula nord hasard random">
         <h2><span lang="fr">Thèmes et couleurs</span><span lang="en">Themes and colors</span> <a class="anchor" href="#apparence" aria-hidden="true" tabindex="-1">#</a></h2>
 
         <figure class="shot" style="max-width:480px">
           <button class="zoom" type="button" aria-label="Agrandir" data-label-fr="Agrandir la capture" data-label-en="Enlarge the screenshot">
             <img src="assets/img/reglages-themes.webp" width="1240" height="1520" loading="lazy"
-                 alt="Réglages, onglet Apparence : les douze thèmes prédéfinis"
-                 data-alt-fr="Réglages, onglet Apparence : les douze thèmes prédéfinis"
-                 data-alt-en="Settings, Appearance tab: the twelve built-in themes">
+                 alt="Réglages, onglet Apparence : les thèmes prédéfinis"
+                 data-alt-fr="Réglages, onglet Apparence : les thèmes prédéfinis"
+                 data-alt-en="Settings, Appearance tab: the built-in themes">
           </button>
         </figure>
 
         <div lang="fr">
           <h3>Onglet Apparence</h3>
           <ul>
-            <li><strong>Thèmes prédéfinis</strong> : douze thèmes complets à appliquer d'un clic. Dark Studio Pro, Néon, Synthwave, Braise, Glace, Matrix, Or noir, Sakura, Océan, Rubis, Arcade (une couleur par canal) et Monochrome. Un thème règle la couleur d'accent, les couleurs de chaque élément et le style des faders et des VU-mètres ; l'arrière-plan et la police sont conservés. Si tu avais choisi des couleurs à la main, REKA demande confirmation avant de les remplacer.</li>
+            <li><strong>Thèmes prédéfinis</strong> : 43 thèmes complets à appliquer d'un clic, rangés par catégorie, avec un filtre et un bouton <em>Thème au hasard</em>. <strong>Sobres</strong> (Dark Studio Pro, Graphite, Minuit, Carbone…), <strong>Néon &amp; rétro</strong> (Synthwave, Cyberpunk, Outrun, Vaporwave…), <strong>Chauds</strong> (Braise, Volcan, Crépuscule, Café…), <strong>Froids</strong> (Glace, Aurore boréale, Abysse…), <strong>Nature</strong> (Forêt, Lavande, Désert, Menthe), <strong>Pastel</strong> (Sakura, Bonbon, Pêche), <strong>Éditeurs de code</strong> (Nord, Dracula, Gruvbox, Solarized, Tokyo Night, Catppuccin, Monokai, One Dark) et <strong>Clairs</strong> (Papier, Neige, Aube). Beaucoup ont leur propre fond, sombre ou clair, pas seulement une couleur d'accent. Un thème règle la couleur d'accent, les couleurs de chaque élément et le style des faders et des VU-mètres ; l'arrière-plan et la police sont conservés. Si tu avais choisi des couleurs à la main, REKA demande confirmation avant de les remplacer.</li>
             <li><strong>Thème de couleur</strong> : vert néon, cyan, bleu, violet, rose, rouge, orange, or, blanc, ou la pastille arc-en-ciel pour n'importe quelle couleur. Le rouge du Muet et du petit cube reste rouge.</li>
             <li><strong>Arrière-plan</strong> : <em>Choisir une image…</em> (PNG, JPG, WebP…). L'image est cadrée pour remplir la fenêtre et peut être assombrie (<em>Assombrir l'image</em>). <em>Fond d'origine</em> revient au fond REKA.</li>
             <li><strong>Opacité des panneaux</strong> : baisse-la pour voir l'image à travers les strips.</li>
@@ -740,7 +987,7 @@
         <div lang="en">
           <h3>Apparence tab (appearance)</h3>
           <ul>
-            <li><strong>Thèmes prédéfinis</strong> (built-in themes): twelve complete themes applied in one click. Dark Studio Pro, Néon, Synthwave, Braise, Glace, Matrix, Or noir, Sakura, Océan, Rubis, Arcade (one color per channel) and Monochrome. A theme sets the accent color, the color of each element and the fader and VU meter styles; the background and font are kept. If you had picked colors by hand, REKA asks before replacing them.</li>
+            <li><strong>Thèmes prédéfinis</strong> (built-in themes): 43 complete themes applied in one click, sorted by category, with a filter and a <em>Thème au hasard</em> (random theme) button. <strong>Sobres</strong> (understated: Dark Studio Pro, Graphite, Minuit, Carbone…), <strong>Néon &amp; rétro</strong> (Synthwave, Cyberpunk, Outrun, Vaporwave…), <strong>Chauds</strong> (warm: Braise, Volcan, Crépuscule, Café…), <strong>Froids</strong> (cool: Glace, Aurore boréale, Abysse…), <strong>Nature</strong> (Forêt, Lavande, Désert, Menthe), <strong>Pastel</strong> (Sakura, Bonbon, Pêche), <strong>Éditeurs de code</strong> (code editors: Nord, Dracula, Gruvbox, Solarized, Tokyo Night, Catppuccin, Monokai, One Dark) and <strong>Clairs</strong> (light: Papier, Neige, Aube). Many have their own background, dark or light, not just an accent color. A theme sets the accent color, the color of each element and the fader and VU meter styles; the background and font are kept. If you had picked colors by hand, REKA asks before replacing them.</li>
             <li><strong>Thème de couleur</strong> (color theme): neon green, cyan, blue, purple, pink, red, orange, gold, white, or the rainbow chip for any color. The red of the mute button and of the little cube stays red.</li>
             <li><strong>Arrière-plan</strong> (background): <em>Choisir une image…</em> (choose an image; PNG, JPG, WebP…). The image is cropped to fill the window and can be dimmed (<em>Assombrir l'image</em>). <em>Fond d'origine</em> goes back to the REKA background.</li>
             <li><strong>Opacité des panneaux</strong> (panel opacity): lower it to see the image through the strips.</li>
@@ -766,14 +1013,14 @@
           <p>Tout se règle dans ⚙ → <strong>Discord</strong>. REKA parle au client Discord installé sur ton PC, par son canal local : rien ne passe par un serveur de REKA.</p>
 
           <h3>Rich Presence</h3>
-          <p>Ton profil affiche « Joue à REKA », deux lignes de texte (<em>Ligne 1</em> et <em>Ligne 2</em>, « Vst » et « talking » par défaut), depuis combien de temps, et un bouton <em>Télécharger REKA</em>. Une ligne 2 vide montre les moteurs utilisés, par exemple « Voicemeeter Potato · REAPER ». Rien d'autre n'est envoyé.</p>
+          <p>Ton profil affiche « Joue à REKA », deux lignes de texte (<em>Ligne 1</em> et <em>Ligne 2</em>, « Vst » et « talking » par défaut), depuis combien de temps, et un bouton <em>Télécharger REKA</em>. Une ligne 2 vide montre les moteurs utilisés, par exemple « Voicemeeter Potato · REAPER ». Rien d'autre n'est envoyé.</p>
           <p>Elle <strong>marche sans rien régler</strong>. Décoche la case pour la couper : l'activité disparaît tout de suite.</p>
 
           <h3>Micro synchronisé</h3>
           <p>Le <strong>Muet</strong> d'un canal (le micro par défaut) et le micro barré de Discord se suivent. Tu choisis le <em>Sens</em> : dans les deux sens, REKA → Discord seulement, ou Discord → REKA seulement. Au lancement, c'est l'état de REKA qui est repris, sauf dans le dernier sens.</p>
           <p>Cette fonction demande <strong>ta propre application Discord</strong> (gratuite, 2 minutes) :</p>
           <ol>
-            <li>Va sur <a href="https://discord.com/developers/applications" rel="noopener">discord.com/developers</a> → <strong>New Application</strong>, et nomme-la « REKA ». Copie son <strong>Application ID</strong> dans ⚙ → Discord. Pour l'image du profil, ajoute une image nommée <code>reka</code> dans <em>Rich Presence → Art Assets</em>.</li>
+            <li>Va sur <a href="https://discord.com/developers/applications" rel="noopener">discord.com/developers</a> → <strong>New Application</strong>, et nomme-la « REKA ». Copie son <strong>Application ID</strong> dans ⚙ → Discord. Pour l'image du profil, ajoute une image nommée <code>reka</code> dans <em>Rich Presence → Art Assets</em>.</li>
             <li>Onglet <strong>OAuth2</strong> : ajoute la redirection <code>http://localhost</code>, puis <strong>Reset Secret</strong> et copie le <strong>Client Secret</strong> dans ⚙ → Discord.</li>
             <li>Coche <em>Synchroniser le Muet…</em> : Discord ouvre une fenêtre pour autoriser REKA, une seule fois. Le jeton est gardé dans <code>config.json</code> et renouvelé tout seul.</li>
           </ol>
@@ -895,7 +1142,7 @@
                 <ol>
                   <li>Ouvre ⚙ → <strong>Audio</strong> : la carte son de REAPER doit indiquer <strong>Voicemeeter Insert Virtual ASIO</strong>. Sinon, refais le réglage du <a href="#premier-lancement">premier lancement</a>. Tant que ce pilote n'est pas choisi, REKA laisse passer le son sans effets plutôt que de le couper.</li>
                   <li>Vérifie que la piste de la strip est armée en écoute : sinon, le badge FX l'indique au survol.</li>
-                  <li>Si REAPER affiche « [audio device closed] », décoche dans ses préférences <em>Audio → Close audio device when stopped and application is inactive</em>.</li>
+                  <li>Si REAPER affiche « [audio device closed] », décoche dans ses préférences <em>Audio → Close audio device when stopped and application is inactive</em>.</li>
                 </ol>
               </div>
               <div lang="en">
@@ -992,6 +1239,30 @@
             </div>
           </details>
 
+          <details class="faq" id="faq-spectre" data-keywords="spectre spectrum grise greyed disabled analyseur analyzer">
+            <summary><span lang="fr">La case Spectre est grisée</span><span lang="en">The Spectre checkbox is greyed out</span></summary>
+            <div class="answer">
+              <p lang="fr">L'analyseur lit le son dans REAPER ou dans le moteur REKA (intégré). Choisis l'un d'eux dans ⚙ → <strong>Général</strong> → <em>Effets</em>, puis <strong>Redémarrer REKA</strong>. Une strip dont la chaîne est en bypass (badge FX) n'est pas analysée. Détails : <a href="#spectre">Analyseur de spectre</a>.</p>
+              <p lang="en">The analyzer reads the sound in REAPER or in the REKA (built-in) engine. Pick one of them in ⚙ → <strong>Général</strong> → <em>Effets</em>, then <strong>Redémarrer REKA</strong> (restart REKA). A strip whose chain is bypassed (FX badge) is not analyzed. Details: <a href="#spectre">Spectrum analyzer</a>.</p>
+            </div>
+          </details>
+
+          <details class="faq" id="faq-ecran" data-keywords="pulse console ecran screen revenir back switch changer view">
+            <summary><span lang="fr">Je veux revenir à la console (ou passer à l'écran Pulse)</span><span lang="en">I want to go back to the console (or switch to the Pulse screen)</span></summary>
+            <div class="answer">
+              <p lang="fr">Sur Pulse, clique sur <strong>Console REKA</strong> en haut à droite. Sur la console, la pill <strong>Écran Pulse</strong> du Master fait l'inverse. Pour changer l'écran ouvert au démarrage : ⚙ → <strong>Interface</strong> → <em>Écran principal</em> (ou <strong>Réglages</strong> → <em>Écran principal</em> sur Pulse). Détails : <a href="#pulse">Écran Pulse</a>.</p>
+              <p lang="en">On Pulse, click <strong>Console REKA</strong> at the top right. On the console, the Master's <strong>Écran Pulse</strong> pill does the opposite. To change the screen opened at startup: ⚙ → <strong>Interface</strong> → <em>Écran principal</em> (main screen), or <strong>Réglages</strong> → <em>Écran principal</em> on Pulse. Details: <a href="#pulse">Pulse screen</a>.</p>
+            </div>
+          </details>
+
+          <details class="faq" id="faq-casque" data-keywords="casque headphones autoeq introuvable not found profil profile eq">
+            <summary><span lang="fr">REKA ne trouve pas mon casque</span><span lang="en">REKA can't find my headphones</span></summary>
+            <div class="answer">
+              <p lang="fr">Dans ⚙ → <strong>Écoute</strong>, essaie juste la marque ou une partie du nom (<em>DT 770</em> plutôt que <em>Beyerdynamic DT 770 Pro 80 ohms</em>). Si ton casque n'a pas été mesuré par AutoEQ, <strong>Importer un fichier…</strong> accepte un <code>ParametricEQ.txt</code> ou une config Equalizer APO. Détails : <a href="#ecoute">Écoute au casque</a>.</p>
+              <p lang="en">In ⚙ → <strong>Écoute</strong> (listening), try just the brand or part of the name (<em>DT 770</em> rather than <em>Beyerdynamic DT 770 Pro 80 ohms</em>). If your headphones haven't been measured by AutoEQ, <strong>Importer un fichier…</strong> (import a file) accepts a <code>ParametricEQ.txt</code> or an Equalizer APO config. Details: <a href="#ecoute">Headphone listening</a>.</p>
+            </div>
+          </details>
+
           <details class="faq" id="faq-cachee" data-keywords="fenetre window cachee hidden tray horloge clock disparue relancer">
             <summary><span lang="fr">REKA a disparu de l'écran</span><span lang="en">REKA has vanished from the screen</span></summary>
             <div class="answer">
@@ -1027,7 +1298,7 @@
       </section>
 
       <!-- ============ Fichiers ============ -->
-      <section class="doc-section" id="fichiers" data-keywords="appdata config.json app.log journal log debug demo setup ligne de commande command line">
+      <section class="doc-section" id="fichiers" data-keywords="appdata config.json app.log journal log debug demo setup view pulse ligne de commande command line">
         <h2><span lang="fr">Fichiers et commandes</span><span lang="en">Files and commands</span> <a class="anchor" href="#fichiers" aria-hidden="true" tabindex="-1">#</a></h2>
 
         <p lang="fr">Tout est dans <code>%APPDATA%\REKA</code>. Raccourci : ⚙ → <em>Ouvrir le dossier des journaux</em>.</p>
@@ -1040,7 +1311,8 @@
   <b>chains.json</b>         les chaînes d'effets du moteur intégré
   <b>reka-host.log</b>       le journal du moteur intégré
   <b>avant-import.reka</b>   tes réglages d'avant le dernier import
-  <b>background.*</b>        l'image d'arrière-plan choisie</pre>
+  <b>background.*</b>        l'image d'arrière-plan choisie
+  <b>wallpaper.*</b>         le fond d'écran de l'écran Pulse</pre>
 <pre lang="en">%APPDATA%\REKA\
   <b>config.json</b>         your settings
   <b>app.log</b>             the log (3 × 2 MB)
@@ -1048,7 +1320,8 @@
   <b>chains.json</b>         the built-in engine's effect chains
   <b>reka-host.log</b>       the built-in engine's log
   <b>avant-import.reka</b>   your settings from before the last import
-  <b>background.*</b>        the background image you chose</pre>
+  <b>background.*</b>        the background image you chose
+  <b>wallpaper.*</b>         the Pulse screen's wallpaper</pre>
 
         <p lang="fr">Pour un journal plus détaillé, mets <code>"log_level": "DEBUG"</code> dans <code>config.json</code>.</p>
         <p lang="en">For a more detailed log, set <code>"log_level": "DEBUG"</code> in <code>config.json</code>.</p>
@@ -1068,13 +1341,15 @@
                 <td><span lang="fr">La démo avec un autre moteur d'effets : <code>reka</code>, <code>flstudio</code>, <code>apo</code> ou <code>none</code>.</span><span lang="en">The demo with another effects engine: <code>reka</code>, <code>flstudio</code>, <code>apo</code> or <code>none</code>.</span></td></tr>
               <tr><th scope="row"><code>REKA.exe --setup</code></th>
                 <td><span lang="fr">Rouvre le menu de sélection : édition de Voicemeeter et moteur d'effets.</span><span lang="en">Reopens the selection menu: Voicemeeter edition and effects engine.</span></td></tr>
+              <tr><th scope="row"><code>REKA.exe --view pulse</code></th>
+                <td><span lang="fr">Ouvre directement l'écran voulu, <code>pulse</code> ou <code>console</code>, sans poser la question. Marche aussi avec <code>--demo</code>.</span><span lang="en">Opens the chosen screen directly, <code>pulse</code> or <code>console</code>, without asking. Also works with <code>--demo</code>.</span></td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <!-- ============ Nouveautés ============ -->
-      <section class="doc-section" id="nouveautes" data-keywords="changelog version release 0.8.0 0.7.0 0.6.0">
+      <section class="doc-section" id="nouveautes" data-keywords="changelog version release nouveautes new pulse spectre autoeq surround interface 0.8.0 0.7.0 0.6.0">
         <h2><span lang="fr">Nouveautés</span><span lang="en">What's new</span> <a class="anchor" href="#nouveautes" aria-hidden="true" tabindex="-1">#</a></h2>
 
         <p lang="fr">REKA se met à jour toute seule. Les fichiers de chaque version sont sur la <a href="https://github.com/1337133713377/reka/releases" rel="noopener">page des versions</a>.</p>
@@ -1083,10 +1358,24 @@
         <div class="release">
           <h3><span lang="fr">Prochaine version</span><span lang="en">Next version</span></h3>
           <ul lang="fr">
+            <li><strong><a href="#pulse">Écran Pulse</a>, au choix</strong> : au lancement, REKA demande sur quel écran s'ouvrir, la console habituelle ou l'écran Pulse, repris de VoiceConnector. Une seule page : une ligne par entrée avec ses VST, son fader et son VU-mètre, routing en câbles vers Monitor, Mic Out, Discord et Obs, journal des actions (avec le logo REKA en ASCII animé), presets, « Tout couper » et redémarrage du moteur audio. Pulse garde le thème, le fond et tes couleurs de la console. <code>REKA.exe --view pulse</code> saute la question.</li>
+            <li><strong><a href="#spectre">Analyseur de spectre</a> sur chaque strip</strong> (de retour) : le son de chaque entrée, après ses effets, avec REAPER ou le moteur intégré. Aussi dans chaque ligne de l'écran Pulse.</li>
+            <li><strong><a href="#interface">15 styles d'interface</a></strong> dans le nouvel onglet ⚙ → Interface : Cantabile, Lecteur 2000, Minimal, Console analogique, Rack 19", Windows 11, Tactile, Terminal, Plan d'architecte, Pixel 8-bit, Verre, Hi-fi 70s, Brutaliste, HUD sci-fi et REKA. Toute la console change de forme, avec un aperçu réel.</li>
+            <li><strong>Disposition</strong> : densité compacte, normale ou aérée ; strips verticales ou horizontales ; animations activées, réduites ou désactivées. <strong>Mode mixte</strong> : la forme d'un style avec ton thème et tes couleurs.</li>
+            <li><strong><a href="#apparence">43 thèmes prédéfinis</a></strong> (au lieu de 12), rangés par catégorie, dont des thèmes d'éditeurs de code et des thèmes clairs. Filtre par catégorie et bouton « Thème au hasard ».</li>
+            <li><strong><a href="#ecoute">Égalisation du casque</a></strong> : REKA corrige la courbe de ton casque avec le profil mesuré par AutoEQ. <code>ParametricEQ.txt</code> et configs Equalizer APO s'importent aussi.</li>
+            <li><strong>Son surround virtuel</strong> jusqu'au 7.1, avec la pièce, la taille de tête et l'intensité. Pastilles <strong>EQ</strong> et <strong>3D</strong> sous le knob Casque. Marche avec tous les moteurs d'effets.</li>
             <li><strong>Moteur d'effets intégré, sans REAPER</strong> (optionnel) : REKA charge lui-même tes plugins VST2 et VST3 64 bits et se branche directement dans Voicemeeter, sans pilote ASIO ni tampon ajouté. Si un plugin plante, le moteur redémarre tout seul avec tes chaînes.</li>
             <li><strong>Chaînes d'effets dans le <code>.reka</code></strong> : avec le moteur intégré, l'export emporte chaque chaîne et les réglages de chaque plugin. À l'import, REKA retrouve les plugins installés ailleurs sur le disque, et garde les réglages de ceux qui manquent.</li>
           </ul>
           <ul lang="en">
+            <li><strong>The <a href="#pulse">Pulse screen</a>, if you prefer</strong>: at launch REKA asks which screen to open, the usual console or the Pulse screen, taken from VoiceConnector. A single page: one row per input with its VSTs, fader and VU meter, routing with cables to Monitor, Mic Out, Discord and Obs, an action log (with the REKA logo animated in ASCII), presets, “Tout couper” (mute all) and audio engine restart. Pulse keeps the console's theme, background and your colors. <code>REKA.exe --view pulse</code> skips the question.</li>
+            <li><strong><a href="#spectre">Spectrum analyzer</a> on every strip</strong> (it's back): each input's sound, after its effects, with REAPER or the built-in engine. Also in every row of the Pulse screen.</li>
+            <li><strong><a href="#interface">15 interface styles</a></strong> in the new ⚙ → Interface tab: Cantabile, Lecteur 2000, Minimal, Console analogique, Rack 19", Windows 11, Tactile, Terminal, Plan d'architecte, Pixel 8-bit, Verre, Hi-fi 70s, Brutaliste, HUD sci-fi and REKA. The whole console changes shape, with a real preview.</li>
+            <li><strong>Layout</strong>: compact, normal or airy density; vertical or horizontal strips; animations on, reduced or off. <strong>Mixed mode</strong>: a style's shape with your theme and colors.</li>
+            <li><strong><a href="#apparence">43 built-in themes</a></strong> (instead of 12), sorted by category, including code-editor themes and light themes. Category filter and a “Thème au hasard” (random theme) button.</li>
+            <li><strong><a href="#ecoute">Headphone EQ</a></strong>: REKA corrects your headphones' curve with the profile measured by AutoEQ. <code>ParametricEQ.txt</code> files and Equalizer APO configs can be imported too.</li>
+            <li><strong>Virtual surround sound</strong> up to 7.1, with room, head size and intensity. <strong>EQ</strong> and <strong>3D</strong> pills under the Casque knob. Works with every effects engine.</li>
             <li><strong>Built-in effects engine, no REAPER</strong> (optional): REKA loads your 64-bit VST2 and VST3 plugins itself and plugs straight into Voicemeeter, with no ASIO driver and no added buffer. If a plugin crashes, the engine restarts on its own with your chains.</li>
             <li><strong>Effect chains in the <code>.reka</code> file</strong>: with the built-in engine, the export carries every chain and each plugin's settings. On import, REKA finds plugins installed elsewhere on the disk, and keeps the settings of those that are missing.</li>
           </ul>
@@ -1151,6 +1440,8 @@
     <div class="footitem">
       <a class="h" href="./"><span lang="fr">Accueil</span><span lang="en">Home</span></a>
       <a href="./#fonctions"><span lang="fr">Fonctions</span><span lang="en">Features</span></a>
+      <a href="./#pulse"><span lang="fr">Écran Pulse</span><span lang="en">Pulse screen</span></a>
+      <a href="./#interface"><span lang="fr">Interface</span><span lang="en">Interface</span></a>
       <a href="./#themes"><span lang="fr">Thèmes</span><span lang="en">Themes</span></a>
       <a href="./#moteurs"><span lang="fr">Moteurs</span><span lang="en">Engines</span></a>
     </div>
