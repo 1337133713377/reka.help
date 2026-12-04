@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 <script>
 (function(){var d=document.documentElement,l=null;d.className+=" js";try{l=localStorage.getItem("reka-lang")}catch(e){}var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="fr")l=q;if(l!=="en"&&l!=="fr")l=(navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en";d.setAttribute("data-lang",l);d.setAttribute("lang",l)})();
 </script>
@@ -70,6 +70,10 @@
         <div class="hdrtop"><span lang="fr">Signaler un souci</span><span lang="en">Report an issue</span></div>
         <div class="hdrbottom"><span lang="fr">décris, partage, corrige</span><span lang="en">describe, share, fix</span></div>
       </a>
+      <a class="hdrlink" href="https://discord.gg/EqEpH2RMeW">
+        <div class="hdrtop"><span lang="fr">Discord</span><span lang="en">Discord</span></div>
+        <div class="hdrbottom"><span lang="fr">rejoins la communauté</span><span lang="en">join the community</span></div>
+      </a>
       <div class="hdrlink">
         <div class="hdrtop lang" role="group" aria-label="Langue / Language"><button type="button" data-set-lang="fr" aria-pressed="true">FR</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
         <div class="hdrbottom"><span lang="fr">langue du site</span><span lang="en">site language</span></div>
@@ -82,7 +86,10 @@
 
 <div class="band black">
   <div class="strip" style="padding-top:0">
-    <a class="hero-shot" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe"><img src="assets/img/console.webp" width="1000" height="832" fetchpriority="high" alt="La console REKA : six strips avec leurs effets, le routing, les faders, et le panneau Master" data-alt-fr="La console REKA : six strips avec leurs effets, le routing, les faders, et le panneau Master" data-alt-en="The REKA console: six strips with their effects, routing and faders, and the Master panel"></a>
+    <div class="hero-duo">
+      <a class="hero-shot" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe"><img src="assets/img/console-1034.webp" width="1034" height="860" fetchpriority="high" alt="La console REKA : six strips avec leurs effets, le routing, les faders, et le panneau Master" data-alt-fr="La console REKA : six strips avec leurs effets, le routing, les faders, et le panneau Master" data-alt-en="The REKA console: six strips with their effects, routing and faders, and the Master panel"></a>
+      <a class="hero-shot" href="./#pulse"><img src="assets/img/ecran-pulse-1000.webp" width="1000" height="625" fetchpriority="high" alt="L'écran Pulse : une ligne par entrée, reliée aux sorties par des câbles" data-alt-fr="L'écran Pulse : une ligne par entrée, reliée aux sorties par des câbles" data-alt-en="The Pulse screen: one row per input, wired to the outputs with cables"></a>
+    </div>
   </div>
   <div class="strip" style="padding-top:0">
     <div class="heading" lang="fr">Voici REKA.</div>
@@ -376,6 +383,7 @@
     <div class="footitem">
       <a class="h" href="https://github.com/1337133713377/reka">GitHub</a>
       <a href="https://github.com/1337133713377/reka/issues"><span lang="fr">Tickets</span><span lang="en">Issues</span></a>
+      <a href="https://discord.gg/EqEpH2RMeW">Discord</a>
     </div>
     <div class="footitem" style="width:330px">
       <span class="h">REKA</span>
