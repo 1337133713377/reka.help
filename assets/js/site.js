@@ -126,6 +126,35 @@
   });
   if (chips.length) setTheme(root.getAttribute("data-theme") || "studio", false);
 
+  /* ---------- Cartes qui penchent vers le pointeur ---------- */
+
+  var fine = window.matchMedia && matchMedia("(pointer: fine)").matches;
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (fine && !still) {
+    document.querySelectorAll("[data-tilt]").forEach(function (el) {
+      var max = parseFloat(el.getAttribute("data-tilt")) || 10;
+      if (el.tagName !== "IMG") {
+        var glare = document.createElement("span");
+        glare.className = "tilt-glare";
+        glare.setAttribute("aria-hidden", "true");
+        el.appendChild(glare);
+      }
+      var target = el.tagName === "IMG" ? el.parentNode : el;
+      target.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.setProperty("--try", ((x - .5) * max).toFixed(2) + "deg");
+        el.style.setProperty("--trx", ((.5 - y) * max).toFixed(2) + "deg");
+        el.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+        el.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+      });
+      target.addEventListener("pointerleave", function () {
+        el.style.setProperty("--try", "0deg");
+        el.style.setProperty("--trx", "0deg");
+      });
+    });
+  }
+
   /* ---------- Dernière version publiée ---------- */
 
   var tags = document.querySelectorAll("[data-latest-version]");

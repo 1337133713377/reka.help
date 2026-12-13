@@ -107,6 +107,7 @@
       img.decoding = "async";
       img.alt = "";
       img.src = "assets/img/" + shots[(m * 7 + Math.floor(m / 6)) % shots.length] + ".webp";
+      f.style.setProperty("--z", Math.round(40 + 160 * Math.abs(Math.sin(m * 1.7))));
     }
   }
   scene("mosaic", function (p, n) {
@@ -123,7 +124,7 @@
   var themeIdx = -1;
   var themeImgs = [];
   var chips = [];
-  var chipPos = [[2, 6, 80], [84, 2, -60], [-2, 70, 120], [88, 74, -90], [30, -4, 50], [60, 92, 70], [94, 38, -40], [8, 40, 100], [70, -6, 60]];
+  var orbit = $(".orbit");
   themeItems.forEach(function (li, i) {
     var name = li.getAttribute("data-img");
     var big = el("img", "", themeBig);
@@ -131,13 +132,10 @@
     big.alt = li.textContent.trim();
     big.loading = "lazy";
     themeImgs.push(big);
-    var c = el("span", "chip", themeStage);
+    var c = el("span", "chip", orbit || themeStage);
     var ci = el("img", "", c);
     ci.src = big.src; ci.alt = ""; ci.loading = "lazy";
-    var pos = chipPos[i % chipPos.length];
-    c.style.left = pos[0] + "%";
-    c.style.top = pos[1] + "%";
-    c.style.setProperty("--py", pos[2] + "px");
+    c.style.setProperty("--ang", (i * 360 / themeItems.length) + "deg");
     chips.push(c);
     li.querySelector("button").addEventListener("click", function () { goTo(themeScene, i, themeItems.length, setTheme); });
   });
@@ -150,6 +148,7 @@
     });
     themeImgs.forEach(function (im, j) { im.classList.toggle("on", j === i); });
     chips.forEach(function (c, j) { c.classList.toggle("on", j === i); });
+    if (orbit) orbit.style.setProperty("--rot", (-i * 360 / themeItems.length) + "deg");
     captionTheme();
   }
   function captionTheme() {
@@ -186,13 +185,30 @@
     if (i === stepIdx) return;
     stepIdx = i;
     stepItems.forEach(function (li, j) { li.classList.toggle("on", j === i); });
-    stepFigs.forEach(function (f, j) { f.classList.toggle("on", j === i); });
+    coverflow();
   }
+  function coverflow() {
+    stepFigs.forEach(function (f, j) {
+      var o = j - stepIdx;
+      f.classList.toggle("on", o === 0);
+      f.style.setProperty("--o", o);
+      f.style.setProperty("--ao", Math.abs(o));
+      f.toggleAttribute("data-far", Math.abs(o) > 2);
+    });
+  }
+  coverflow();
   stepItems.forEach(function (li, i) {
     li.addEventListener("click", function () { goTo(stepScene, i, stepItems.length, setStep); });
   });
   scene("steps", function (p) {
     if (stepItems.length) setStep(Math.min(stepItems.length - 1, Math.floor(p * stepItems.length * .999)));
+  });
+
+  /* Micro : les quatre étapes suivent le défilement, même sans WebGL. */
+  var micSteps = $$(".mic-steps li");
+  scene("mic", function (p) {
+    var k = Math.min(micSteps.length - 1, Math.floor(p * micSteps.length * .999));
+    micSteps.forEach(function (li, j) { li.classList.toggle("on", j === k); });
   });
 
   /* Lettres éparpillées qui se rassemblent. */
@@ -211,6 +227,9 @@
         ch.style.setProperty("--dx", rand(-38, 38).toFixed(1));
         ch.style.setProperty("--dy", rand(-45, 45).toFixed(1));
         ch.style.setProperty("--r", rand(-120, 120).toFixed(0));
+        ch.style.setProperty("--dz", rand(-900, 500).toFixed(0));
+        ch.style.setProperty("--rx", rand(-180, 180).toFixed(0));
+        ch.style.setProperty("--ry", rand(-180, 180).toFixed(0));
       });
     });
   });
@@ -283,7 +302,7 @@
       if (Math.abs(p - s.p) < .0005) return;
       s.p = p;
       var name = s.node.getAttribute("data-scene");
-      if (reduce && (name === "themes" || name === "steps")) return;
+      if (reduce && (name === "themes" || name === "steps" || name === "mic")) return;
       if (name !== "pulse") s.node.style.setProperty("--p", p.toFixed(4));
       s.fn(p, s.node);
     });
@@ -376,6 +395,23 @@
   if (gDensity && frames) pick(gDensity, function (b) { frames.setAttribute("data-density", b.getAttribute("data-v")); });
   if (gOrient && frames) pick(gOrient, function (b) { frames.setAttribute("data-orient", b.getAttribute("data-v")); });
   describeStyle();
+
+  /* ---------- Mot-symbole du pied de page ---------- */
+
+  var foot = $(".foot"), extrude = $(".extrude");
+  if (foot && extrude && !reduce) {
+    foot.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var r = foot.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      extrude.style.setProperty("--ry", (x * 28).toFixed(1) + "deg");
+      extrude.style.setProperty("--rx", (-y * 22).toFixed(1) + "deg");
+    }, { passive: true });
+    foot.addEventListener("pointerleave", function () {
+      extrude.style.setProperty("--rx", "8deg");
+      extrude.style.setProperty("--ry", "-10deg");
+    });
+  }
 
   /* ---------- Langue ---------- */
 

@@ -20,9 +20,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
+<link rel="modulepreload" href="assets/vendor/three.module.min.js">
 <script>
-(function(){var d=document.documentElement,l=null;d.className+=" js";try{l=localStorage.getItem("reka-lang")}catch(e){}var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="fr")l=q;if(l!=="en"&&l!=="fr")l=(navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en";d.setAttribute("data-lang",l);d.setAttribute("lang",l)})();
+(function(){var d=document.documentElement,l=null;d.className+=" js";if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))d.className+=" mic3d";try{l=localStorage.getItem("reka-lang")}catch(e){}var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="fr")l=q;if(l!=="en"&&l!=="fr")l=(navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en";d.setAttribute("data-lang",l);d.setAttribute("lang",l)})();
 </script>
 </head>
 <body>
@@ -32,6 +33,7 @@
   <a class="brand" href="./" aria-label="REKA"><img src="assets/img/favicon.png" width="64" height="64" alt="">REKA</a>
   <nav class="nav-links" aria-label="Navigation">
     <a href="./#fonctions"><span lang="fr">Fonctions</span><span lang="en">Features</span></a>
+    <a href="./#micro"><span lang="fr">Micro</span><span lang="en">Mic</span></a>
     <a href="./#themes"><span lang="fr">Thèmes</span><span lang="en">Themes</span></a>
     <a href="./#moteurs"><span lang="fr">Moteurs</span><span lang="en">Engines</span></a>
     <a href="./#pulse">Pulse</a>
@@ -63,6 +65,7 @@
     </span>
   </h1>
   <div class="hero-stage">
+    <canvas class="ring-canvas" aria-hidden="true"></canvas>
     <div class="hero-shots">
       <a class="s1" href="./#fonctions"><img src="assets/img/console-1034.webp" width="1034" height="860" fetchpriority="high" alt="La console REKA : six strips avec leurs effets, le routing, les faders, et le panneau Master" data-alt-fr="La console REKA : six strips avec leurs effets, le routing, les faders, et le panneau Master" data-alt-en="The REKA console: six strips with their effects, routing and faders, and the Master panel"></a>
       <a class="s2" href="./#pulse"><img src="assets/img/ecran-pulse-1000.webp" width="1000" height="625" fetchpriority="high" alt="L'écran Pulse : une ligne par entrée, reliée aux sorties par des câbles" data-alt-fr="L'écran Pulse : une ligne par entrée, reliée aux sorties par des câbles" data-alt-en="The Pulse screen: one row per input, wired to the outputs with cables"></a>
@@ -95,6 +98,47 @@
   </div>
 </section>
 
+<!-- Micro 3D -->
+<section class="mic" id="micro" data-scene="mic" data-h="420">
+  <div class="pin">
+    <div class="mic-stage">
+      <span class="mic-word" aria-hidden="true">XLR</span>
+      <img class="mic-poster" src="assets/img/mic.webp" width="900" height="1200" loading="lazy" alt="">
+      <canvas class="mic-canvas" aria-hidden="true"></canvas>
+    </div>
+    <div class="mic-copy">
+      <p class="eyebrow"><span lang="fr">Du micro à tes sorties</span><span lang="en">From mic to outputs</span></p>
+      <h2 class="title-s"><span lang="fr">Tout commence<br>au micro</span><span lang="en">It all starts<br>at the mic</span></h2>
+      <ol class="slist mic-steps">
+        <li class="on">
+          <span class="num-badge">01</span>
+          <h3><span lang="fr">Branche ton micro</span><span lang="en">Plug in your mic</span></h3>
+          <p lang="fr">Dans ⚙ → <b>Audio</b>, choisis le micro de l'entrée Microphone : WDM, MME, KS ou ASIO.</p>
+          <p lang="en">In ⚙ → <b>Audio</b>, pick the device for the Microphone input: WDM, MME, KS or ASIO.</p>
+        </li>
+        <li>
+          <span class="num-badge">02</span>
+          <h3><span lang="fr">Façonne ta voix</span><span lang="en">Shape your voice</span></h3>
+          <p lang="fr">Ajoute tes plugins VST sur la strip Microphone, dans l'ordre que tu veux.</p>
+          <p lang="en">Add your VST plugins to the Microphone strip, in any order.</p>
+        </li>
+        <li>
+          <span class="num-badge">03</span>
+          <h3><span lang="fr">Coupe d'un clic</span><span lang="en">Mute in one click</span></h3>
+          <p lang="fr"><b>Muet</b> coupe la strip, et le micro barré s'affiche aussi dans Discord.</p>
+          <p lang="en"><b>Muet</b> (mute) silences the strip, and the muted mic shows up in Discord too.</p>
+        </li>
+        <li>
+          <span class="num-badge">04</span>
+          <h3><span lang="fr">Envoie partout</span><span lang="en">Send it everywhere</span></h3>
+          <p lang="fr">Monitor, Mic Out, Discord, Obs : un clic pour envoyer, un glisser pour doser.</p>
+          <p lang="en">Monitor, Mic Out, Discord, Obs: click to send, drag to set the level.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- Thèmes -->
 <section class="themes" id="themes" data-scene="themes" data-h="420">
   <div class="pin">
@@ -114,7 +158,7 @@
       <p class="small tcap" aria-live="polite"></p>
     </div>
     <div class="tstage">
-      <div class="big"></div>
+      <div class="orbit"><div class="big" data-tilt></div></div>
     </div>
   </div>
 </section>
@@ -132,7 +176,7 @@
 <!-- Dans la console -->
 <section class="steps" id="console" data-scene="steps" data-h="380">
   <div class="pin">
-    <div class="steps-stage">
+    <div class="steps-stage" data-tilt="6">
       <figure class="on"><img src="assets/img/console-1034.webp" width="1034" height="860" loading="lazy" alt=""></figure>
       <figure><img src="assets/img/effets.webp" width="870" height="414" loading="lazy" alt=""></figure>
       <figure><img src="assets/img/spectre.webp" width="862" height="582" loading="lazy" alt=""></figure>
@@ -191,25 +235,25 @@
 
 <section class="start wrap" id="demarrer">
   <div class="start-grid">
-    <div class="card reveal">
+    <div class="card reveal" data-tilt>
       <span class="num-badge">01</span>
       <h3><span lang="fr">Installe les moteurs</span><span lang="en">Install the engines</span></h3>
       <p lang="fr"><a href="https://vb-audio.com/Voicemeeter/potato.htm" rel="noopener">Voicemeeter Potato</a> ou <a href="https://vb-audio.com/Voicemeeter/banana.htm" rel="noopener">Banana</a>, et pour les effets <a href="https://www.reaper.fm/download.php" rel="noopener">REAPER</a> (ou FL Studio, ou Equalizer APO).</p>
       <p lang="en"><a href="https://vb-audio.com/Voicemeeter/potato.htm" rel="noopener">Voicemeeter Potato</a> or <a href="https://vb-audio.com/Voicemeeter/banana.htm" rel="noopener">Banana</a>, and for the effects <a href="https://www.reaper.fm/download.php" rel="noopener">REAPER</a> (or FL Studio, or Equalizer APO).</p>
     </div>
-    <div class="card reveal">
+    <div class="card reveal" data-tilt>
       <span class="num-badge">02</span>
       <h3><span lang="fr">Lance REKA</span><span lang="en">Launch REKA</span></h3>
       <p lang="fr"><a href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe">Télécharge <code>REKA.exe</code></a> et ouvre-le. Choisis ton édition de Voicemeeter, ton moteur d'effets, puis ton écran : la <b>console REKA</b> ou l'<b>écran Pulse</b>.</p>
       <p lang="en"><a href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe">Download <code>REKA.exe</code></a> and open it. Pick your Voicemeeter edition, your effects engine, then your screen: the <b>REKA console</b> or the <b>Pulse screen</b>.</p>
     </div>
-    <div class="card reveal">
+    <div class="card reveal" data-tilt>
       <span class="num-badge">03</span>
       <h3><span lang="fr">Branche les effets</span><span lang="en">Hook up the effects</span></h3>
       <p lang="fr">Une seule fois, avec REAPER : ⚙ → <b>Ouvrir les préférences audio de REAPER</b> → <em>Audio system</em> : <b>ASIO</b> → pilote : <b>Voicemeeter Insert Virtual ASIO</b>.</p>
       <p lang="en">Just once, with REAPER: ⚙ → <b>Ouvrir les préférences audio de REAPER</b> (open REAPER's audio preferences) → <em>Audio system</em>: <b>ASIO</b> → driver: <b>Voicemeeter Insert Virtual ASIO</b>.</p>
     </div>
-    <div class="card dark reveal">
+    <div class="card dark reveal" data-tilt>
       <span class="num-badge"><span lang="fr">démo</span><span lang="en">demo</span></span>
       <h3><span lang="fr">Juste pour voir</span><span lang="en">Just looking</span></h3>
       <p lang="fr">La console s'ouvre avec des moteurs simulés, sans Voicemeeter ni REAPER. Ajoute <code>--view pulse</code> pour l'écran Pulse.</p>
@@ -289,7 +333,7 @@
         <span class="tagpill"><i class="logo-d" style="background:#302e31"></i>OBS</span>
         <span class="tagpill"><i class="logo-d" style="background:#1ed760"></i>Spotify</span>
       </div>
-      <div class="chat" aria-hidden="true">
+      <div class="chat" aria-hidden="true" data-tilt>
         <div class="chat-head"><img src="assets/img/favicon.png" alt="">REKA <span class="x">×</span> Discord <span class="ok"><span lang="fr">Connecté</span><span lang="en">Connected</span></span></div>
         <div class="chat-feed">
           <div class="msg me" data-at=".12"><span lang="fr">Muet sur Microphone</span><span lang="en">Mute on Microphone</span></div>
@@ -301,7 +345,7 @@
         <div class="chat-input"><span lang="fr">Ligne 1 : « Vst »</span><span lang="en">Line 1: “Vst”</span><i></i></div>
       </div>
       <div class="toast" data-at=".28" aria-hidden="true"><span class="tagpill"><span lang="fr">REKA a coupé « Microphone »</span><span lang="en">REKA muted “Microphone”</span><em lang="fr">Annuler</em><em lang="en">Undo</em></span></div>
-      <div class="discord-card" data-at=".2" aria-hidden="true">
+      <div class="discord-card" data-at=".2" aria-hidden="true" data-tilt>
         <div class="who"><span class="av"></span><div><b style="color:#fff">toi</b><small lang="fr">dans #vocal</small><small lang="en">in #voice</small></div><span class="mic"><svg viewBox="0 0 16 16"><path d="M8 1.5a2.2 2.2 0 0 0-2.2 2.2v4a2.2 2.2 0 0 0 4.4 0v-4A2.2 2.2 0 0 0 8 1.5ZM3.6 7.6a4.4 4.4 0 0 0 8.8 0M8 12v2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path class="slash" d="m2.5 2.5 11 11" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
         <div class="play"><img src="assets/img/apple-touch-icon.png" alt=""><div><small lang="fr">Joue à</small><small lang="en">Playing</small><b>REKA</b><small>Vst · talking</small></div></div>
       </div>
@@ -314,7 +358,7 @@
 <section class="hp" id="ecoute" data-scene="hp" data-h="280">
   <div class="pin">
     <h2 class="title"><span lang="fr">Ton casque,<br><span class="arrow"><svg viewBox="0 0 16 13"><path d="M1 6.5h13M8.5 1 14 6.5 8.5 12" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>corrigé</span><span lang="en">Your headphones,<br><span class="arrow"><svg viewBox="0 0 16 13"><path d="M1 6.5h13M8.5 1 14 6.5 8.5 12" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>corrected</span></h2>
-    <div class="hp-panel" aria-hidden="true">
+    <div class="hp-panel" aria-hidden="true" data-tilt="8">
       <div class="hp-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span data-typed></span><span class="caret"></span></div>
       <ul class="hp-results">
         <li class="on">Sennheiser HD 600 <small>AutoEQ</small></li>
@@ -351,7 +395,9 @@
     <p class="lead" lang="fr">Au lancement, REKA te demande sur quel écran s'ouvrir. Pulse tient sur une seule page, avec le style de REKA : même thème, mêmes couleurs, même fond</p>
     <p class="lead" lang="en">At launch, REKA asks which screen to open. Pulse fits on a single page, in REKA's style: same theme, same colors, same background</p>
   </div>
+  <div class="pulse-3d">
   <button class="zoom pulse-shot" type="button" data-full="assets/img/ecran-pulse.webp" aria-label="Agrandir" data-label-fr="Agrandir" data-label-en="Enlarge"><img src="assets/img/ecran-pulse-1000.webp" width="1000" height="625" loading="lazy" alt="L'écran Pulse : une ligne par entrée avec ses VST, son fader et son VU-mètre, reliée aux sorties par des câbles" data-alt-fr="L'écran Pulse : une ligne par entrée avec ses VST, son fader et son VU-mètre, reliée aux sorties par des câbles" data-alt-en="The Pulse screen: one row per input with its VSTs, fader and VU meter, wired to the outputs with cables"></button>
+  </div>
   <div class="pulse-notes">
     <p class="reveal" lang="fr"><b>Une ligne par entrée</b>Nom, Muet et Solo, ses VST juste à côté, puis son fader et son VU-mètre stéréo.</p>
     <p class="reveal" lang="en"><b>One row per input</b>Name, mute and solo, its VSTs right next to it, then its fader and stereo VU meter.</p>
@@ -411,7 +457,7 @@
     </div>
     <div class="frames" data-orient="v" data-density="normal">
       <span class="f f1"></span><span class="f f2"></span>
-      <button class="zoom shot" type="button" data-full="assets/img/interfaces-galerie.webp" aria-label="Agrandir" data-label-fr="Agrandir" data-label-en="Enlarge"><img src="assets/img/interfaces-galerie.webp" width="1608" height="1420" loading="lazy" alt="Les quatorze autres styles d'interface, chacun avec son nom" data-alt-fr="Les quatorze autres styles d'interface, chacun avec son nom" data-alt-en="The fourteen other interface styles, each with its name"></button>
+      <button class="zoom shot" type="button" data-tilt data-full="assets/img/interfaces-galerie.webp" aria-label="Agrandir" data-label-fr="Agrandir" data-label-en="Enlarge"><img src="assets/img/interfaces-galerie.webp" width="1608" height="1420" loading="lazy" alt="Les quatorze autres styles d'interface, chacun avec son nom" data-alt-fr="Les quatorze autres styles d'interface, chacun avec son nom" data-alt-en="The fourteen other interface styles, each with its name"></button>
     </div>
   </div>
 </section>
@@ -424,28 +470,28 @@
     <p class="lead" lang="en">No account, no card, no paid tier. REKA is free and its code is open</p>
   </div>
   <div class="plans">
-    <div class="plan reveal">
+    <div class="plan reveal" data-tilt>
       <span class="name"><span lang="fr">Démo</span><span lang="en">Demo</span></span>
       <span class="tag"><span lang="fr">Juste pour voir</span><span lang="en">Just looking</span></span>
-      <div class="amount"><span class="big"><span class="odo"><span style="--n:10"><i>9</i><i>8</i><i>7</i><i>6</i><i>5</i><i>4</i><i>3</i><i>2</i><i>1</i><i>4</i><i>0</i></span></span>&nbsp;€</span></div>
+      <div class="amount"><span class="big"><span class="odo"><span style="--n:10"><i>9</i><i>8</i><i>7</i><i>6</i><i>5</i><i>4</i><i>3</i><i>2</i><i>1</i><i>9</i><i>0</i></span></span>&nbsp;€</span></div>
       <p class="sub" lang="fr">Sans Voicemeeter ni REAPER</p><p class="sub" lang="en">No Voicemeeter or REAPER</p>
       <ul lang="fr"><li>Moteurs simulés</li><li>Console et écran Pulse</li><li>Tous les styles et thèmes</li><li><code>REKA.exe --demo</code></li></ul>
       <ul lang="en"><li>Simulated engines</li><li>Console and Pulse screen</li><li>Every style and theme</li><li><code>REKA.exe --demo</code></li></ul>
       <a class="btn btn-ghost" href="help.html#ligne-de-commande"><span lang="fr">Lancer la démo</span><span lang="en">Run the demo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     </div>
-    <div class="plan reveal">
+    <div class="plan reveal" data-tilt>
       <span class="name">REKA</span>
       <span class="tag"><span lang="fr">La console complète</span><span lang="en">The full console</span></span>
-      <div class="amount"><span class="big"><span class="odo"><span style="--n:10"><i>4</i><i>3</i><i>9</i><i>2</i><i>8</i><i>1</i><i>7</i><i>5</i><i>6</i><i>2</i><i>0</i></span></span>&nbsp;€</span></div>
+      <div class="amount"><span class="big"><span class="odo"><span style="--n:10"><i>9</i><i>8</i><i>7</i><i>6</i><i>5</i><i>4</i><i>3</i><i>2</i><i>1</i><i>9</i><i>0</i></span></span>&nbsp;€</span></div>
       <p class="sub" lang="fr">Windows 10 et 11 · un seul fichier</p><p class="sub" lang="en">Windows 10 and 11 · one single file</p>
       <ul lang="fr"><li>Rien à installer</li><li>Mises à jour automatiques</li><li>Toute ta config en un fichier</li><li>5 moteurs d'effets</li></ul>
       <ul lang="en"><li>Nothing to install</li><li>Automatic updates</li><li>Your whole setup in one file</li><li>5 effects engines</li></ul>
       <a class="btn btn-ghost" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe"><span lang="fr">Télécharger</span><span lang="en">Download</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     </div>
-    <div class="plan hl reveal">
+    <div class="plan hl reveal" data-tilt>
       <span class="name"><span lang="fr">Code source</span><span lang="en">Source code</span></span>
       <span class="tag"><span lang="fr">Tout est ouvert</span><span lang="en">All in the open</span></span>
-      <div class="amount"><span class="big"><span class="odo"><span style="--n:10"><i>7</i><i>1</i><i>5</i><i>9</i><i>3</i><i>6</i><i>8</i><i>2</i><i>4</i><i>1</i><i>0</i></span></span>&nbsp;€</span><small lang="fr">pour toujours</small><small lang="en">forever</small></div>
+      <div class="amount"><span class="big"><span class="odo"><span style="--n:10"><i>9</i><i>8</i><i>7</i><i>6</i><i>5</i><i>4</i><i>3</i><i>2</i><i>1</i><i>9</i><i>0</i></span></span>&nbsp;€</span><small lang="fr">pour toujours</small><small lang="en">forever</small></div>
       <p class="sub" lang="fr">Sur GitHub</p><p class="sub" lang="en">On GitHub</p>
       <ul lang="fr"><li>Code lisible et modifiable</li><li>Toutes les versions</li><li>Tickets ouverts à tous</li><li>Communauté sur Discord</li></ul>
       <ul lang="en"><li>Readable, changeable code</li><li>Every release</li><li>Issues open to everyone</li><li>Community on Discord</li></ul>
@@ -558,7 +604,7 @@
         <a href="https://discord.gg/EqEpH2RMeW">Discord</a>
       </div>
     </div>
-    <div class="foot-mark" aria-hidden="true"><img src="assets/img/icon-512.png" width="512" height="512" alt="" loading="lazy"><b>REKA</b></div>
+    <div class="foot-mark" aria-hidden="true"><img src="assets/img/icon-512.png" width="512" height="512" alt="" loading="lazy" data-tilt="18"><b class="extrude" data-text="REKA">REKA</b></div>
     <div class="foot-bottom">
       <span>© 2026 REKA</span>
       <span lang="fr">Développé par <b>Regrettable</b> et <b>Zerka</b>. Merci à <b>206</b> pour sa contribution.</span>
@@ -575,7 +621,8 @@
   <img src="" alt="">
 </dialog>
 
-<script src="assets/js/site.js?v=4" defer></script>
-<script src="assets/js/home.js?v=1" defer></script>
+<script src="assets/js/site.js?v=5" defer></script>
+<script src="assets/js/home.js?v=2" defer></script>
+<script type="module" src="assets/js/scenes3d.js?v=1"></script>
 </body>
 </html>
