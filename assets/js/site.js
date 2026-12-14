@@ -49,6 +49,27 @@
   });
   setLang(currentLang(), false);
 
+  /* ---------- Pied de page : le mot REKA occupe toute la largeur ---------- */
+
+  var mark = document.querySelector(".foot-mark");
+  var word = mark && mark.querySelector("b");
+  function fitMark() {
+    if (!word || !mark.clientWidth) return;
+    var img = mark.querySelector("img");
+    var gap = parseFloat(getComputedStyle(mark).columnGap) || 0;
+    var room = mark.clientWidth - (img ? img.getBoundingClientRect().width + gap : 0);
+    word.style.fontSize = "";
+    var size = parseFloat(getComputedStyle(word).fontSize);
+    var width = word.getBoundingClientRect().width;
+    if (width > 0 && room > 0) word.style.fontSize = Math.floor(size * room / width * 0.99) + "px";
+  }
+  if (word) {
+    fitMark();
+    addEventListener("resize", fitMark);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMark);
+    addEventListener("load", fitMark);
+  }
+
   /* ---------- Menu mobile ---------- */
 
   var toggle = document.querySelector(".menu-toggle");

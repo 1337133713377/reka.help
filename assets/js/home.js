@@ -271,6 +271,13 @@
     n.style.setProperty("--p", p.toFixed(4));
   }, function (r, vh) { return (vh - r.top) / (vh * .85); });
 
+  /* Fin : la console grandit jusqu'à remplir l'écran, puis le bouton de téléchargement remplace la barre. */
+  var opener = $('[data-scene="opener"]');
+  if (opener && reduce) opener.setAttribute("data-reduce", "");
+  scene("opener", function (p, n) {
+    n.classList.toggle("done", p > .97);
+  });
+
   var ticking = false;
   function update() {
     ticking = false;
