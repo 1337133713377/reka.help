@@ -175,9 +175,13 @@
     this.photo = null;
     this.w = 1; this.h = 1; this.dpr = 1;
   }
-  RekaGL.prototype.setAtlas = function (img, cols, rows) {
-    this.atlas = texture(this.gl, img);
-    this.cols = cols; this.rows = rows;
+  /* tw, th : taille d'une tuile en pixels de l'atlas. */
+  RekaGL.prototype.setAtlas = function (img, cols, tw, th) {
+    var gl = this.gl;
+    this.atlas = texture(gl, img);
+    var ext = gl.getExtension("EXT_texture_filter_anisotropic") || gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
+    if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    this.cols = cols; this.tw = tw / img.width; this.th = th / img.height;
   };
   RekaGL.prototype.setPhoto = function (img) {
     this.photo = texture(this.gl, img);
@@ -223,14 +227,14 @@
     gl.uniform1f(C.u.uShift, shift || 0);
     var list = cards.filter(function (c) { return c.o > .003 && c.z < D * .92; });
     list.sort(function (a, b) { return a.z - b.z; });
-    var tw = 1 / this.cols, th = 1 / this.rows, dpr = this.dpr;
+    var tw = this.tw, th = this.th, dpr = this.dpr;
     for (var i = 0; i < list.length; i++) {
       var c = list[i];
       var col = c.tile % this.cols, row = Math.floor(c.tile / this.cols);
       gl.uniformMatrix4fv(C.u.uM, false, mul(this.pv, model(c)));
       gl.uniform4f(C.u.uTile, col * tw, row * th, tw, th);
       gl.uniform2f(C.u.uSize, c.w, c.h);
-      gl.uniform1f(C.u.uR, Math.min(c.w, c.h) * .045);
+      gl.uniform1f(C.u.uR, Math.min(c.w, c.h) * .035);
       gl.uniform1f(C.u.uO, Math.min(1, c.o));
       gl.uniform1f(C.u.uClip, (c.clip === undefined ? 1e5 : c.clip) * dpr);
       gl.drawArrays(gl.TRIANGLES, 0, 6);

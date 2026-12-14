@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v=7">
-<link rel="stylesheet" href="assets/css/home.css?v=2">
+<link rel="stylesheet" href="assets/css/home.css?v=3">
 <link rel="preload" href="assets/img/cards.webp" as="image" type="image/webp">
 <script>
 (function(){var d=document.documentElement,l=null;d.className+=" js";try{l=localStorage.getItem("reka-lang")}catch(e){}var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="fr")l=q;if(l!=="en"&&l!=="fr")l=(navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en";d.setAttribute("data-lang",l);d.setAttribute("lang",l)})();
@@ -61,7 +61,7 @@
     <canvas class="story-gl" aria-hidden="true"></canvas>
 
     <!-- 1. Ouverture : l'anneau de cartes -->
-    <section class="scene s-hero" data-scene="hero" data-len="230" data-w="0,1,.58,.86">
+    <section class="scene s-hero" data-scene="hero" data-len="150" data-w="0,1,.58,.86">
       <div class="hero-wrap blend">
         <h1 class="hero-title">
           <span class="g1" data-rv="chars"><span lang="fr">Voicemeeter<br>et tes VST</span><span lang="en">Voicemeeter<br>and your VSTs</span></span>
@@ -77,7 +77,7 @@
     </section>
 
     <!-- 2. Le mur incliné -->
-    <section class="scene s-lib" data-scene="library" data-len="240" data-w=".2,.38,.8,.96">
+    <section class="scene s-lib" data-scene="library" data-len="130" data-w=".2,.38,.8,.96">
       <div class="lib-text">
         <h2 class="h1 lib-title" data-rv="chars"><span lang="fr">Tout piloter, d'un seul endroit</span><span lang="en">Run it all from one place</span></h2>
         <div class="lib-copy">
@@ -90,7 +90,7 @@
     </section>
 
     <!-- 3. Thèmes : chaque nom a sa disposition -->
-    <section class="scene s-themes" data-scene="themes" data-len="600" data-w="0,.05,.95,1">
+    <section class="scene s-themes" data-scene="themes" data-len="300" data-w="0,.05,.95,1">
       <div class="th-list" data-rv>
         <ol class="tlist">
           <li data-fr="Violet, rose et cyan, années 80." data-en="Purple, pink and cyan, straight from the 80s."><button type="button"><span class="arr" aria-hidden="true">→</span>Synthwave</button></li>
@@ -110,14 +110,14 @@
     </section>
 
     <!-- 4. Phrase qui traverse l'écran -->
-    <section class="scene s-short" data-scene="shortcut" data-len="260" data-w="0,.08,.92,1">
+    <section class="scene s-short" data-scene="shortcut" data-len="140" data-w="0,.08,.92,1">
       <div class="short-ride blend">
         <p class="h1 short-line" data-rv="chars"><span lang="fr">Un seul fichier. Rien à installer. Mis à jour (tout seul)</span><span lang="en">One single file. Nothing to install. Keeps itself (up to date)</span></p>
       </div>
     </section>
 
     <!-- 5. Dans la console -->
-    <section class="scene s-console" data-scene="console" data-len="440" data-w="0,.08,.93,1">
+    <section class="scene s-console" data-scene="console" data-len="240" data-w="0,.08,.93,1">
       <div class="panel" data-rv>
         <figure class="on"><img src="assets/img/console-1034.webp" width="1034" height="860" loading="lazy" alt=""></figure>
         <figure><img src="assets/img/effets.webp" width="870" height="414" loading="lazy" alt=""></figure>
@@ -140,7 +140,7 @@
     </section>
 
     <!-- 6. Moteurs : l'image se déforme -->
-    <section class="scene s-engines" data-scene="engines" data-len="340" data-w=".03,.12,.9,.98">
+    <section class="scene s-engines" data-scene="engines" data-len="170" data-w=".03,.12,.9,.98">
       <h2 class="h1 eng-title" data-rv="chars"><span lang="fr">Cinq moteurs<br>d'effets</span><span lang="en">Five effects<br>engines</span></h2>
       <div class="eng-desc" data-rv aria-live="polite">
         <p data-engine="reaper" class="on"><span lang="fr"><b>REAPER</b>, conseillé. Plugins VST2 / VST3 / CLAP : ajout, bypass, interface, déplacement, projets.</span><span lang="en"><b>REAPER</b>, recommended. VST2 / VST3 / CLAP plugins: add, bypass, interface, move, projects.</span></p>
@@ -164,7 +164,7 @@
     </section>
 
     <!-- 7. Discord -->
-    <section class="scene s-sync" data-scene="sync" data-len="320" data-w="0,.1,.9,1">
+    <section class="scene s-sync" data-scene="sync" data-len="170" data-w="0,.1,.9,1">
       <h2 class="h1 sync-title" data-rv="chars"><span lang="fr">Ton micro,<br>synchronisé avec<br>→ Discord</span><span lang="en">Your mic,<br>synced with<br>→ Discord</span></h2>
       <div class="sync-tags" data-rv aria-hidden="true">
         <span class="tagpill"><i style="background:#5865f2"></i>Discord</span>
@@ -196,7 +196,7 @@
     </section>
 
     <!-- 8. Casque -->
-    <section class="scene s-hp" data-scene="hp" data-len="280" data-w="0,.1,.9,1">
+    <section class="scene s-hp" data-scene="hp" data-len="150" data-w="0,.1,.9,1">
       <h2 class="h1 hp-title" data-rv="chars"><span lang="fr">Ton casque,<br>→ corrigé</span><span lang="en">Your headphones,<br>→ corrected</span></h2>
       <div class="hp-panel" data-rv aria-hidden="true">
         <div class="hp-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span data-typed></span><span class="caret"></span></div>
@@ -215,9 +215,9 @@
     </section>
 
     <!-- 9. Écran Pulse -->
-    <section class="scene s-pulse" data-scene="pulse" data-len="230" data-w="0,.12,.9,1">
+    <section class="scene s-pulse" data-scene="pulse" data-len="120" data-w="0,.12,.9,1">
       <h2 class="h1 pulse-title" data-rv="chars"><span lang="fr">Écran Pulse,<br>→ au choix</span><span lang="en">The Pulse screen,<br>→ if you like</span></h2>
-      <button class="zoom pulse-shot" data-rv type="button" data-full="assets/img/ecran-pulse.webp" aria-label="Agrandir" data-label-fr="Agrandir" data-label-en="Enlarge"><img src="assets/img/ecran-pulse-1000.webp" width="1000" height="625" loading="lazy" alt="L'écran Pulse : une ligne par entrée avec ses VST, son fader et son VU-mètre, reliée aux sorties par des câbles" data-alt-fr="L'écran Pulse : une ligne par entrée avec ses VST, son fader et son VU-mètre, reliée aux sorties par des câbles" data-alt-en="The Pulse screen: one row per input with its VSTs, fader and VU meter, wired to the outputs with cables"></button>
+      <button class="zoom pulse-shot" data-rv type="button" data-full="assets/img/ecran-pulse.webp" aria-label="Agrandir" data-label-fr="Agrandir" data-label-en="Enlarge"><img src="assets/img/ecran-pulse-1000.webp" width="1200" height="750" loading="lazy" alt="L'écran Pulse : une ligne par entrée avec ses VST, son fader et son VU-mètre, reliée aux sorties par des câbles" data-alt-fr="L'écran Pulse : une ligne par entrée avec ses VST, son fader et son VU-mètre, reliée aux sorties par des câbles" data-alt-en="The Pulse screen: one row per input with its VSTs, fader and VU meter, wired to the outputs with cables"></button>
       <div class="corner-copy">
         <p data-rv><span lang="fr">Au lancement, REKA te demande sur quel écran s'ouvrir. Pulse tient sur une seule page : une ligne par entrée, le routing en câbles</span><span lang="en">At launch, REKA asks which screen to open. Pulse fits on a single page: one row per input, routing with cables</span></p>
         <p data-rv><span lang="fr">Même thème, mêmes couleurs que la console. <span class="cmd"><span>REKA.exe --view pulse</span><button type="button">Copier</button></span> saute la question</span><span lang="en">Same theme, same colors as the console. <span class="cmd"><span>REKA.exe --view pulse</span><button type="button">Copy</button></span> skips the question</span></p>
@@ -225,7 +225,7 @@
     </section>
 
     <!-- 10. Styles d'interface -->
-    <section class="scene s-styles" data-scene="styles" data-len="260" data-w="0,.12,.92,1">
+    <section class="scene s-styles" data-scene="styles" data-len="140" data-w="0,.12,.92,1">
       <div class="st-left">
         <h2 class="h1 st-title" data-rv="chars"><span lang="fr">Quinze styles.<br>→ Ta forme</span><span lang="en">Fifteen styles.<br>→ Your shape</span></h2>
         <div class="st-rows" data-rv>
@@ -464,7 +464,7 @@
 
 <script src="assets/js/vendor/lenis.min.js" defer></script>
 <script src="assets/js/site.js?v=6" defer></script>
-<script src="assets/js/gl.js?v=1" defer></script>
-<script src="assets/js/story.js?v=2" defer></script>
+<script src="assets/js/gl.js?v=2" defer></script>
+<script src="assets/js/story.js?v=3" defer></script>
 </body>
 </html>

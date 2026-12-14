@@ -335,7 +335,7 @@
     function done(img) {
       clearInterval(tick);
       atlasImg = img;
-      if (img && renderer) { try { renderer.setAtlas(img, 6, 5); } catch (e) { renderer = null; root.classList.add("no-gl"); } }
+      if (img && renderer) { try { renderer.setAtlas(img, 4, 1024, 852); } catch (e) { renderer = null; root.classList.add("no-gl"); } }
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(finishLoad); else finishLoad();
       setTimeout(finishLoad, 1500);
     }
@@ -356,9 +356,9 @@
      Un seul objet pour tout le site : l'anneau de l'ouverture. Il tourne avec le temps et le
      défilement, et se décale d'un tableau à l'autre pour laisser la place au contenu. */
 
-  var N = 18;
-  function tileOf(k) { return (k * 7 + 3) % 30; }
-  function base() { var w = Math.min(vh * .24, vw * (vw < 640 ? .34 : .17)); return { w: w, h: w * 1.25 }; }
+  var N = 16;
+  function tileOf(k) { return k % 16; }
+  function base() { var w = Math.min(vh * .34, vw * (vw < 640 ? .42 : .22)); return { w: w, h: w * 852 / 1024 }; }
 
   /* Place de l'anneau pour chaque tableau : centre (en fraction de l'écran), taille, opacité. */
   var SPOT = {
@@ -382,7 +382,7 @@
 
   var now = 0, spin = 0;
   function ring(k, sp, intro) {
-    var R = Math.min(vw * .34, vh * .62) * sp[2];
+    var R = Math.min(vw * .37, vh * .68) * sp[2];
     var a = k / N * Math.PI * 2 + spin;
     var tilt = -.32;
     var x = R * Math.sin(a), z0 = R * Math.cos(a);
