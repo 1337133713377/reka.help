@@ -1,6 +1,6 @@
 /* REKA — styles communs (accueil, aide, 404).
    Dans l'esprit de reaper.fm : fond noir, texte gris clair, bandes gris-bleu (#9ca8a8) et gris
-   sombre (#313131), liens qui passent au vert (#65ef60) au survol, Open Sans aux titres fins. */
+   sombre (#313131), liens texte qui passent au vert (#65ef60) au survol, boutons gris clair ou gris sombre, Open Sans aux titres fins. */
 
 :root {
   --bg: #000;
@@ -112,11 +112,11 @@ html[data-lang="en"] [lang="fr"]:not(html) { display: none !important; }
   --h: 2.5rem; --pad: 1.25rem;
   position: relative; display: inline-flex; align-items: center; gap: .625rem;
   height: var(--h); padding: 0 var(--pad); border-radius: .375rem; border: 0;
-  background: var(--accent); color: #000;
+  background: var(--fg); color: #000;
   font-size: var(--fs-label); font-weight: 600; line-height: 1; white-space: nowrap;
   cursor: pointer; transition: background .2s, box-shadow .2s;
 }
-.btn:hover { background: #8af586; }
+.btn:hover { background: #fff; }
 .btn-ghost:hover, .btn-white:hover { background: #3a3a3a; color: #fff; }
 .btn svg { display: none; }
 .btn-s { --h: 2rem; --pad: .875rem; font-size: .8125rem; }
