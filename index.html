@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <script>
 (function(){var d=document.documentElement,l=null;d.className+=" js";try{l=localStorage.getItem("reka-lang")}catch(e){}var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="fr")l=q;if(l!=="en"&&l!=="fr")l=(navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en";d.setAttribute("data-lang",l);d.setAttribute("lang",l)})();
 </script>
@@ -563,19 +563,30 @@
       <span>© 2026 REKA</span>
       <span lang="fr">Développé par <b>Regrettable</b> et <b>Zerka</b>. Merci à <b>206</b> pour sa contribution.</span>
       <span lang="en">Developed by <b>Regrettable</b> and <b>Zerka</b>. Thanks to <b>206</b> for their contribution.</span>
-      <a href="#contenu"><span lang="fr">Remonter ↑</span><span lang="en">Back to top ↑</span></a>
+      <a href="#ouvrir"><span lang="fr">Continue à défiler pour ouvrir REKA ↓</span><span lang="en">Keep scrolling to open REKA ↓</span></a>
     </div>
     <p class="legal" lang="fr">Voicemeeter, REAPER, FL Studio, Equalizer APO, Discord, OBS, Spotify et Windows appartiennent à leurs éditeurs respectifs. REKA est un projet indépendant, sans lien avec eux.</p>
     <p class="legal" lang="en">Voicemeeter, REAPER, FL Studio, Equalizer APO, Discord, OBS, Spotify and Windows belong to their respective publishers. REKA is an independent project with no ties to them.</p>
   </div>
 </footer>
 
+<!-- Fin : la console s'ouvre au défilement -->
+<section class="opener" id="ouvrir" data-scene="opener" data-h="190" aria-label="REKA">
+  <div class="pin">
+    <a class="opener-app" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe"><img src="assets/img/console.webp" width="2068" height="1720" loading="lazy" alt="La console REKA" data-alt-fr="La console REKA" data-alt-en="The REKA console"></a>
+    <div class="opener-bar">
+      <span class="opener-pill" aria-hidden="true"><span lang="fr">Ouverture de REKA</span><span lang="en">Opening REKA</span><i><b></b></i></span>
+      <a class="btn" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe"><span lang="fr">Télécharger REKA</span><span lang="en">Download REKA</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <dialog class="lightbox" aria-label="Capture agrandie">
   <form method="dialog"><button aria-label="Fermer">×</button></form>
   <img src="" alt="">
 </dialog>
 
-<script src="assets/js/site.js?v=4" defer></script>
-<script src="assets/js/home.js?v=1" defer></script>
+<script src="assets/js/site.js?v=5" defer></script>
+<script src="assets/js/home.js?v=2" defer></script>
 </body>
 </html>
