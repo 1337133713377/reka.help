@@ -121,6 +121,7 @@
       if (s) a.style.top = Math.round(s.start + s.w[1] * s.L) + "px";
     });
     if (renderer) renderer.resize(vw, vh, Math.min(2, devicePixelRatio || 1));
+    if (typeof fitAll === "function" && N) fitAll();
   }
 
   /* ---------- WebGL ---------- */
@@ -205,7 +206,50 @@
   function base() { var w = Math.min(vh * .34, vw * (vw < 640 ? .42 : .22)); return { w: w, h: w * 852 / 1024 }; }
 
   /* L'anneau reste au centre ; sur téléphone il descend un peu sous le titre. */
-  function spot() { return vw < 640 ? [0, .06, 1.08, 1] : [0, -.02, 1, 1]; }
+  /* L'anneau se place dans l'espace libre entre le titre et les textes du bas, sans jamais
+     les toucher : on mesure cet espace pour chaque tableau, puis on règle la taille et la
+     hauteur de l'anneau pour que toutes ses cartes (quel que soit l'angle) y tiennent. */
+  var GAP = 20;
+  function project(c) {
+    var D = (vh / 2) / Math.tan(15 * Math.PI / 180), k = D / (D - c.z);
+    var hw = c.w / 2 * Math.abs(Math.cos(c.ry)) + Math.abs(Math.sin(c.ry)) * c.w * .08;
+    var hh = c.h / 2 * Math.cos(c.rx) + Math.abs(Math.sin(c.ry)) * c.h * .06;
+    return [(c.x - hw) * k, (c.x + hw) * k, (c.y - hh) * k, (c.y + hh) * k];
+  }
+  function bbox(sp) {
+    var keep = spin, box = [1e9, -1e9, 1e9, -1e9];
+    for (var a = 0; a < 12; a++) {
+      spin = a / 12 * Math.PI * 2 / N;
+      for (var k = 0; k < N; k++) {
+        var r = project(ring(k, sp, 1));
+        box[0] = Math.min(box[0], r[0]); box[1] = Math.max(box[1], r[1]);
+        box[2] = Math.min(box[2], r[2]); box[3] = Math.max(box[3], r[3]);
+      }
+    }
+    spin = keep;
+    return box;
+  }
+  function fitScene(sc) {
+    var sr = stage.getBoundingClientRect();
+    var title = $(".hero-title", sc.node), texts = $(".hero-texts", sc.node);
+    var top = title ? title.getBoundingClientRect().bottom - sr.top + GAP : vh * .2;
+    var bottom = texts ? texts.getBoundingClientRect().top - sr.top - GAP : vh * .85;
+    var m = parseFloat(getComputedStyle(root).fontSize) * (vw < 640 ? 1 : vw <= 1024 ? 2 : 4);
+    var availW = vw - 2 * m, availH = Math.max(40, bottom - top);
+    var sp = [0, 0, 1, 1];
+    for (var i = 0; i < 5; i++) {
+      var b = bbox(sp);
+      var f = Math.min(availW / (b[1] - b[0]), availH / (b[3] - b[2]));
+      sp[2] = Math.min(1.25, sp[2] * f);
+      b = bbox(sp);
+      sp[1] += ((top + bottom) / 2 - vh / 2 - (b[2] + b[3]) / 2) / vh;
+    }
+    sc.fit = sp;
+  }
+  function fitAll() { scenes.forEach(fitScene); }
+  function spot(sc) { return (sc && sc.fit) || [0, 0, 1, 1]; }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitAll(); });
+  document.addEventListener("reka:lang", function () { setTimeout(fitAll, 30); });
 
   var now = 0, spin = 0;
   function ring(k, sp, intro) {
