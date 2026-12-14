@@ -8,7 +8,7 @@
   content="Le centre d'aide de REKA : installation, premier lancement, effets, routing, écran Pulse, spectre, écoute au casque, styles d'interface, moteurs d'effets, Discord, sauvegarde et dépannage."
   data-fr="Le centre d'aide de REKA : installation, premier lancement, effets, routing, écran Pulse, spectre, écoute au casque, styles d'interface, moteurs d'effets, Discord, sauvegarde et dépannage."
   data-en="The REKA help center: installation, first launch, effects, routing, Pulse screen, spectrum, headphone listening, interface styles, effects engines, Discord, backup and troubleshooting.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#f5f5f7">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aide REKA">
 <meta property="og:description" content="Installation, réglages et dépannage de la console de mixage REKA.">
@@ -18,8 +18,8 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <script>
 (function(){var d=document.documentElement,l=null,t=null;d.className+=" js";try{l=localStorage.getItem("reka-lang");t=localStorage.getItem("reka-theme")}catch(e){}var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="fr")l=q;if(l!=="en"&&l!=="fr")l=(navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en";d.setAttribute("data-lang",l);d.setAttribute("lang",l);if(t&&t!=="studio")d.setAttribute("data-theme",t)})();
 </script>
@@ -27,65 +27,34 @@
 <body>
 <a class="skip" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
 
-<header class="site-header black">
-  <div class="strip">
-    <div class="hcol left">
-      <a class="hdrlink" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe">
-        <div class="hdrtop green"><span lang="fr">Télécharger REKA</span><span lang="en">Download REKA</span></div>
-        <div class="hdrbottom"><span lang="fr">VERSION</span><span lang="en">VERSION</span> <span data-latest-version></span> · Windows 10 / 11</div>
-      </a>
-      <a class="hdrlink" href="https://github.com/1337133713377/reka">
-        <div class="hdrtop"><span lang="fr">Code source</span><span lang="en">Source code</span></div>
-        <div class="hdrbottom"><span lang="fr">prix : rien du tout</span><span lang="en">cost: nothing at all</span></div>
-      </a>
-      <a class="hdrlink" href="help.html">
-        <div class="hdrtop"><span lang="fr">Centre d'aide</span><span lang="en">Help center</span></div>
-        <div class="hdrbottom"><span lang="fr">lecture essentielle</span><span lang="en">essential reading</span></div>
-      </a>
-    </div>
-    <div class="hcol mid">
-      <a class="logo" href="./" aria-label="REKA">
-        <img src="assets/img/reka-mark-324.webp" alt="" width="324" height="162">
-        <b>REKA</b>
-        <small lang="fr">la console de mixage tout-en-un</small><small lang="en">the all-in-one mixing console</small>
-      </a>
-    </div>
-    <div class="hcol right">
-      <details class="hdrlink headermenu">
-        <summary>
-          <div class="hdrtop"><span lang="fr">Ressources</span><span lang="en">Resources</span></div>
-          <div class="hdrbottom"><span lang="fr">fonctions, Pulse, thèmes, moteurs</span><span lang="en">features, Pulse, themes, engines</span></div>
-        </summary>
-        <div class="menu">
-          <a href="./#fonctions"><span lang="fr">Fonctions</span><span lang="en">Features</span></a>
-          <a href="./#pulse"><span lang="fr">Écran Pulse</span><span lang="en">Pulse screen</span></a>
-          <a href="./#interface"><span lang="fr">Styles d'interface</span><span lang="en">Interface styles</span></a>
-          <a href="./#themes"><span lang="fr">Thèmes</span><span lang="en">Themes</span></a>
-          <a href="./#moteurs"><span lang="fr">Moteurs d'effets</span><span lang="en">Effects engines</span></a>
-          <a href="./#demarrer"><span lang="fr">Démarrer en 3 étapes</span><span lang="en">Get started in 3 steps</span></a>
-          <a href="help.html#nouveautes"><span lang="fr">Nouveautés</span><span lang="en">What's new</span></a>
-        </div>
-      </details>
-      <a class="hdrlink" href="https://github.com/1337133713377/reka/issues">
-        <div class="hdrtop"><span lang="fr">Signaler un souci</span><span lang="en">Report an issue</span></div>
-        <div class="hdrbottom"><span lang="fr">décris, partage, corrige</span><span lang="en">describe, share, fix</span></div>
-      </a>
-      <div class="hdrlink">
-        <div class="hdrtop lang" role="group" aria-label="Langue / Language"><button type="button" data-set-lang="fr" aria-pressed="true">FR</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
-        <div class="hdrbottom"><span lang="fr">langue du site</span><span lang="en">site language</span></div>
-      </div>
-    </div>
+<header class="nav">
+  <a class="brand" href="./" aria-label="REKA"><img src="assets/img/favicon.png" width="64" height="64" alt="">REKA</a>
+  <nav class="nav-links" aria-label="Navigation">
+    <a href="./#fonctions"><span lang="fr">Fonctions</span><span lang="en">Features</span></a>
+    <a href="./#themes"><span lang="fr">Thèmes</span><span lang="en">Themes</span></a>
+    <a href="./#moteurs"><span lang="fr">Moteurs</span><span lang="en">Engines</span></a>
+    <a href="./#pulse">Pulse</a>
+    <a href="help.html" aria-current="page"><span lang="fr">Aide</span><span lang="en">Help</span></a>
+    <div class="lang lang-m" role="group" aria-label="Langue / Language"><button type="button" data-set-lang="fr" aria-pressed="true">FR</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-set-lang="fr" aria-pressed="true">FR</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+    <a class="hide-s" href="https://discord.gg/EqEpH2RMeW">Discord</a>
+    <a class="btn" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe"><span lang="fr">Télécharger<span class="lbl-l"> REKA</span></span><span lang="en">Download<span class="lbl-l"> REKA</span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
   </div>
 </header>
 
+<div class="ruler" aria-hidden="true"></div>
+
 <main id="contenu">
 
-  <section class="help-hero band light">
-    <div class="strip">
-      <h1 class="heading" lang="fr">Centre d'aide</h1>
-      <h1 class="heading" lang="en">Help center</h1>
-      <p lang="fr">Installer REKA, brancher tes effets, régler ton routing, et quoi faire quand quelque chose coince.</p>
-      <p lang="en">Install REKA, hook up your effects, set your routing, and what to do when something gets stuck.</p>
+  <section class="help-hero">
+    <div class="wrap">
+      <h1 class="display" lang="fr">Centre d'aide</h1>
+      <h1 class="display" lang="en">Help center</h1>
+      <p class="lead" lang="fr">Installer REKA, brancher tes effets, régler ton routing, et quoi faire quand quelque chose coince.</p>
+      <p class="lead" lang="en">Install REKA, hook up your effects, set your routing, and what to do when something gets stuck.</p>
 
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -118,7 +87,7 @@
     </div>
   </section>
 
-  <div class="band dark"><div class="strip help-layout">
+  <div class="wrap help-layout">
 
     <aside class="toc" aria-label="Sommaire">
       <h2><span lang="fr">Démarrer</span><span lang="en">Getting started</span></h2>
@@ -1429,41 +1398,50 @@
           <p lang="fr">Décris ton souci sur GitHub, avec ton fichier <code>app.log</code> si possible.</p>
           <p lang="en">Describe your problem on GitHub, with your <code>app.log</code> file if you can.</p>
         </div>
-        <a class="btn btn-ghost" href="https://github.com/1337133713377/reka/issues" rel="noopener"><span lang="fr">Ouvrir un ticket</span><span lang="en">Open an issue</span></a>
+        <a class="btn" href="https://github.com/1337133713377/reka/issues" rel="noopener"><span lang="fr">Ouvrir un ticket</span><span lang="en">Open an issue</span></a>
       </div>
     </div>
-  </div></div>
+  </div>
 </main>
 
-<footer class="foot black">
-  <div class="strip">
-    <div class="footitem">
-      <a class="h" href="./"><span lang="fr">Accueil</span><span lang="en">Home</span></a>
-      <a href="./#fonctions"><span lang="fr">Fonctions</span><span lang="en">Features</span></a>
-      <a href="./#pulse"><span lang="fr">Écran Pulse</span><span lang="en">Pulse screen</span></a>
-      <a href="./#interface"><span lang="fr">Interface</span><span lang="en">Interface</span></a>
-      <a href="./#themes"><span lang="fr">Thèmes</span><span lang="en">Themes</span></a>
-      <a href="./#moteurs"><span lang="fr">Moteurs</span><span lang="en">Engines</span></a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="foot-claim"><span lang="fr">Mixé avant même<br>que tu parles</span><span lang="en">Mixed before<br>you even speak</span></p>
+        <a class="mail" href="https://discord.gg/EqEpH2RMeW"><span lang="fr">Rejoins-nous sur Discord</span><span lang="en">Join us on Discord</span></a>
+      </div>
+      <div class="foot-col">
+        <span class="h"><span lang="fr">Produit</span><span lang="en">Product</span></span>
+        <a href="./#fonctions"><span lang="fr">Fonctions</span><span lang="en">Features</span></a>
+        <a href="./#themes"><span lang="fr">Thèmes</span><span lang="en">Themes</span></a>
+        <a href="./#moteurs"><span lang="fr">Moteurs</span><span lang="en">Engines</span></a>
+        <a href="./#pulse"><span lang="fr">Écran Pulse</span><span lang="en">Pulse screen</span></a>
+        <a href="./#interface"><span lang="fr">Interface</span><span lang="en">Interface</span></a>
+        <a href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe"><span lang="fr">Télécharger</span><span lang="en">Download</span></a>
+      </div>
+      <div class="foot-col">
+        <span class="h"><span lang="fr">Aide</span><span lang="en">Help</span></span>
+        <a href="help.html"><span lang="fr">Centre d'aide</span><span lang="en">Help center</span></a>
+        <a href="help.html#installation"><span lang="fr">Installation</span><span lang="en">Installation</span></a>
+        <a href="help.html#premier-lancement"><span lang="fr">Premier lancement</span><span lang="en">First launch</span></a>
+        <a href="help.html#depannage"><span lang="fr">Dépannage</span><span lang="en">Troubleshooting</span></a>
+        <a href="help.html#nouveautes"><span lang="fr">Nouveautés</span><span lang="en">What's new</span></a>
+      </div>
+      <div class="foot-col">
+        <span class="h"><span lang="fr">Communauté</span><span lang="en">Community</span></span>
+        <a href="https://github.com/1337133713377/reka">GitHub</a>
+        <a href="https://github.com/1337133713377/reka/releases"><span lang="fr">Versions</span><span lang="en">Releases</span></a>
+        <a href="https://github.com/1337133713377/reka/issues"><span lang="fr">Tickets</span><span lang="en">Issues</span></a>
+        <a href="https://discord.gg/EqEpH2RMeW">Discord</a>
+      </div>
     </div>
-    <div class="footitem">
-      <a class="h" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe"><span lang="fr">Télécharger</span><span lang="en">Download</span></a>
-      <a href="https://github.com/1337133713377/reka/releases"><span lang="fr">Versions</span><span lang="en">Releases</span></a>
-      <a href="help.html#nouveautes"><span lang="fr">Nouveautés</span><span lang="en">What's new</span></a>
-    </div>
-    <div class="footitem">
-      <a class="h" href="help.html"><span lang="fr">Aide</span><span lang="en">Help</span></a>
-      <a href="help.html#installation"><span lang="fr">Installation</span><span lang="en">Installation</span></a>
-      <a href="help.html#premier-lancement"><span lang="fr">Premier lancement</span><span lang="en">First launch</span></a>
-      <a href="help.html#depannage"><span lang="fr">Dépannage</span><span lang="en">Troubleshooting</span></a>
-    </div>
-    <div class="footitem">
-      <a class="h" href="https://github.com/1337133713377/reka">GitHub</a>
-      <a href="https://github.com/1337133713377/reka/issues"><span lang="fr">Tickets</span><span lang="en">Issues</span></a>
-    </div>
-    <div class="footitem" style="width:330px">
-      <span class="h">REKA</span>
+    <div class="foot-mark" aria-hidden="true"><img src="assets/img/icon-512.png" width="512" height="512" alt="" loading="lazy"><b>REKA</b></div>
+    <div class="foot-bottom">
+      <span>© 2026 REKA</span>
       <span lang="fr">Développé par <b>Regrettable</b> et <b>Zerka</b>. Merci à <b>206</b> pour sa contribution.</span>
       <span lang="en">Developed by <b>Regrettable</b> and <b>Zerka</b>. Thanks to <b>206</b> for their contribution.</span>
+      <a href="#contenu"><span lang="fr">Remonter ↑</span><span lang="en">Back to top ↑</span></a>
     </div>
     <p class="legal" lang="fr">Voicemeeter, REAPER, FL Studio, Equalizer APO, Discord, OBS, Spotify et Windows appartiennent à leurs éditeurs respectifs. REKA est un projet indépendant, sans lien avec eux.</p>
     <p class="legal" lang="en">Voicemeeter, REAPER, FL Studio, Equalizer APO, Discord, OBS, Spotify and Windows belong to their respective publishers. REKA is an independent project with no ties to them.</p>
@@ -1475,6 +1453,6 @@
   <img src="" alt="">
 </dialog>
 
-<script src="assets/js/site.js?v=3" defer></script>
+<script src="assets/js/site.js?v=5" defer></script>
 </body>
 </html>
