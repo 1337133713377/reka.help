@@ -19,9 +19,9 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
-<link rel="stylesheet" href="assets/css/home.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/home.css?v=7">
 <link rel="preload" href="assets/img/cards.webp" as="image" type="image/webp">
 <script>
 (function(){var d=document.documentElement,l=null;d.className+=" js";try{l=localStorage.getItem("reka-lang")}catch(e){}var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="fr")l=q;if(l!=="en"&&l!=="fr")l=(navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en";d.setAttribute("data-lang",l);d.setAttribute("lang",l)})();
@@ -101,7 +101,7 @@
         </div>
       </div>
     </section>
-    <section class="scene" data-scene="discord" data-len="100" data-w="0,.25,.72,1">
+    <section class="scene" data-scene="discord" data-len="100" data-w="0,.25,2,3">
       <div class="hero-wrap blend">
         <h2 class="hero-title">
           <span class="g1" data-rv="chars"><span lang="fr">Mute synchronisé</span><span lang="en">Mute, in sync</span></span>
@@ -114,57 +114,77 @@
         </div>
       </div>
     </section>
-    <section class="scene" data-scene="casque" data-len="100" data-w="0,.25,.72,1">
-      <div class="hero-wrap blend">
-        <h2 class="hero-title">
-          <span class="g1" data-rv="chars"><span lang="fr">Correction</span><span lang="en">Headphone</span></span>
-          <span class="g2" data-rv="chars"><span lang="fr">du casque</span><span lang="en">correction</span></span>
-        </h2>
-        <div class="hero-texts">
-          <p class="t1" data-rv><span lang="fr">Tu tapes le modèle de ton casque, REKA charge son profil AutoEQ et redresse la courbe.</span><span lang="en">Type your headphone model, REKA loads its AutoEQ profile and flattens the curve.</span></p>
-          <p class="t2" data-rv><span lang="fr">Des milliers de modèles mesurés.</span><span lang="en">Thousands of models measured.</span></p>
-          <p class="t3" data-rv><span lang="fr">Surround virtuel jusqu'en 7.1, quel que soit le moteur.</span><span lang="en">Virtual surround up to 7.1, whatever the engine.</span></p>
-        </div>
-      </div>
-    </section>
-    <section class="scene" data-scene="pulse" data-len="100" data-w="0,.25,.72,1">
-      <div class="hero-wrap blend">
-        <h2 class="hero-title">
-          <span class="g1" data-rv="chars"><span lang="fr">Écran Pulse</span><span lang="en">Pulse screen</span></span>
-          <span class="g2" data-rv="chars"><span lang="fr">tout sur une page</span><span lang="en">all on one page</span></span>
-        </h2>
-        <div class="hero-texts">
-          <p class="t1" data-rv><span lang="fr">Une ligne par entrée, le routing dessiné en câbles.</span><span lang="en">One row per input, routing drawn as cables.</span></p>
-          <p class="t2" data-rv><span lang="fr">Mêmes thèmes et mêmes couleurs que la console.</span><span lang="en">Same themes and colors as the console.</span></p>
-          <p class="t3" data-rv><span class="cmd"><span>REKA.exe --view pulse</span><button type="button">Copier</button></span></p>
-        </div>
-      </div>
-    </section>
-    <section class="scene" data-scene="gratuit" data-len="120" data-w="0,.25,2,3">
-      <div class="hero-wrap blend">
-        <h2 class="hero-title">
-          <span class="g1" data-rv="chars"><span lang="fr">Gratuit,</span><span lang="en">Free,</span></span>
-          <span class="g2" data-rv="chars"><span lang="fr">code ouvert</span><span lang="en">open source</span></span>
-        </h2>
-        <div class="hero-texts">
-          <p class="t1" data-rv><span lang="fr">Pas de compte ni de version payante. Le code est sur GitHub.</span><span lang="en">No account and no paid tier. The code is on GitHub.</span></p>
-          <p class="t2" data-rv><span lang="fr">Windows 10 et 11. Un seul .exe, rien à installer.</span><span lang="en">Windows 10 and 11. One .exe, nothing to install.</span></p>
-          <div class="t3 acts" data-rv><a class="btn btn-white" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe"><span lang="fr">Télécharger REKA.exe</span><span lang="en">Download REKA.exe</span></a><a class="btn" href="help.html"><span lang="fr">Lire l'aide</span><span lang="en">Read the help</span></a></div>
-        </div>
-      </div>
-    </section>
 
     <span class="anchor" id="fonctions" data-for="effets"></span>
     <span class="anchor" id="moteurs" data-for="effets"></span>
     <span class="anchor" id="themes" data-for="looks"></span>
     <span class="anchor" id="interface" data-for="looks"></span>
     <span class="anchor" id="discord" data-for="discord"></span>
-    <span class="anchor" id="ecoute" data-for="casque"></span>
-    <span class="anchor" id="pulse" data-for="pulse"></span>
-    <span class="anchor" id="telecharger" data-for="gratuit"></span>
   </div>
 </div>
 
+
+
+<section class="band band-intro" id="telecharger">
+  <div class="band-in cols3">
+    <h2 class="band-h"><span lang="fr">Ceci est REKA.</span><span lang="en">This is REKA.</span></h2>
+    <p><span lang="fr">REKA est une console de mixage pour Windows 10 et 11. Elle pilote Voicemeeter Potato ou Banana (faders, mutes, VU-mètres, routing) et tes plugins VST, sans ouvrir la fenêtre de Voicemeeter.</span><span lang="en">REKA is a mixing console for Windows 10 and 11. It drives Voicemeeter Potato or Banana (faders, mutes, VU meters, routing) and your VST plugins, without opening Voicemeeter's window.</span></p>
+    <div>
+      <p><span lang="fr">Gratuite, sans compte, code ouvert. Un seul fichier à lancer ; elle se met ensuite à jour toute seule.</span><span lang="en">Free, no account, open source. One file to run; it then keeps itself up to date.</span></p>
+      <p class="dl"><a class="btn" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe"><span lang="fr">Télécharger REKA.exe</span><span lang="en">Download REKA.exe</span></a> <span class="muted" data-latest-version></span></p>
+      <p class="small"><span lang="fr">Pour voir la console sans rien installer :</span><span lang="en">To see the console without installing anything:</span> <span class="cmd"><span>REKA.exe --demo</span><button type="button">Copier</button></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band band-grey" id="ecoute">
+  <div class="band-in cols3">
+    <div>
+      <h2 class="band-h2"><span lang="fr">Tout depuis une fenêtre</span><span lang="en">All from one window</span></h2>
+      <p><span lang="fr">Six strips, chacune avec ses effets, ses envois et son fader. Volume et mute par application sur la strip, musique en cours et jauges CPU / GPU dans le Master.</span><span lang="en">Six strips, each with its effects, sends and fader. Per-app volume and mute on the strip, now playing and CPU / GPU gauges in the Master.</span></p>
+      <p><span lang="fr">Les entrées et sorties se choisissent dans ⚙ → Audio, en WDM, KS, MME ou ASIO.</span><span lang="en">Inputs and outputs are picked in ⚙ → Audio, in WDM, KS, MME or ASIO.</span></p>
+    </div>
+    <div>
+      <h2 class="band-h2"><span lang="fr">Cinq moteurs d'effets</span><span lang="en">Five effects engines</span></h2>
+      <p><span lang="fr"><b>REAPER</b> (conseillé) pour les VST2, VST3 et CLAP ; le moteur <b>REKA</b> intégré, sans REAPER ni pilote ASIO ; <b>FL Studio</b> ; <b>Equalizer APO</b> ; ou aucun.</span><span lang="en"><b>REAPER</b> (recommended) for VST2, VST3 and CLAP; the built-in <b>REKA</b> engine, without REAPER or an ASIO driver; <b>FL Studio</b>; <b>Equalizer APO</b>; or none.</span></p>
+      <p><span lang="fr">Toute la config tient dans un fichier <code>.reka</code> : thème, routing, chaînes d'effets.</span><span lang="en">Your whole setup fits in one <code>.reka</code> file: theme, routing, effect chains.</span></p>
+    </div>
+    <div>
+      <h2 class="band-h2"><span lang="fr">En bref</span><span lang="en">At a glance</span></h2>
+      <ul class="facts">
+        <li><span lang="fr">Plugins déplaçables à la souris, Ctrl pour copier</span><span lang="en">Drag plugins with the mouse, Ctrl to copy</span></li>
+        <li><span lang="fr">Charge CPU de chaque effet au clic droit</span><span lang="en">CPU load of any effect on right-click</span></li>
+        <li><span lang="fr">Micro synchronisé avec Discord, statut « Joue à REKA »</span><span lang="en">Mic synced with Discord, “Playing REKA” status</span></li>
+        <li><span lang="fr">Correction du casque par AutoEQ, surround 7.1</span><span lang="en">AutoEQ headphone correction, 7.1 surround</span></li>
+        <li><span lang="fr">43 thèmes, 15 styles d'interface</span><span lang="en">43 themes, 15 interface styles</span></li>
+        <li><span lang="fr">Mises à jour automatiques</span><span lang="en">Automatic updates</span></li>
+        <li><a href="help.html"><b><span lang="fr">Tout dans l'aide</span><span lang="en">All in the help</span></b></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band band-dark" id="pulse">
+  <div class="band-in cols-news">
+    <div>
+      <h2 class="band-h"><span lang="fr">Nouveautés</span><span lang="en">What's new</span></h2>
+      <p><span lang="fr">La prochaine version ajoute l'écran Pulse, le spectre par strip, 15 styles d'interface, 43 thèmes, la correction du casque, le surround virtuel et un moteur d'effets intégré.</span><span lang="en">The next version adds the Pulse screen, per-strip spectrum, 15 interface styles, 43 themes, headphone correction, virtual surround and a built-in effects engine.</span></p>
+      <dl class="log">
+        <dt>0.8.0</dt><dd><span lang="fr">Rich Presence Discord, micro synchronisé avec Discord, export et import de toute la config en <code>.reka</code>.</span><span lang="en">Discord Rich Presence, mic synced with Discord, export and import of the whole setup as <code>.reka</code>.</span></dd>
+        <dt>0.7.0</dt><dd><span lang="fr">Entrées et sorties au choix, charge CPU / GPU des effets, effets déplaçables, douze thèmes.</span><span lang="en">Pick inputs and outputs, CPU / GPU load of effects, draggable effects, twelve themes.</span></dd>
+        <dt>0.6.0</dt><dd><span lang="fr">Volume par application, musique en cours, mises à jour automatiques, moteurs d'effets au choix.</span><span lang="en">Per-app volume, now playing, automatic updates, choice of effects engine.</span></dd>
+      </dl>
+      <p><a class="more" href="help.html#nouveautes"><span lang="fr">Journal complet</span><span lang="en">Full changelog</span></a></p>
+    </div>
+    <div>
+      <h2 class="band-h"><span lang="fr">Dans la prochaine version</span><span lang="en">In the next version</span></h2>
+        <div class="feat"><button class="zoom" type="button" data-full="assets/img/ecran-pulse-1000.webp" aria-label="Agrandir" data-label-fr="Agrandir" data-label-en="Enlarge"><img src="assets/img/ecran-pulse-1000.webp" width="1200" height="750" loading="lazy" alt=""></button><p><b><span lang="fr">Écran Pulse :</span><span lang="en">Pulse screen:</span></b> <span lang="fr">au lancement, REKA demande sur quel écran s'ouvrir. Une seule page : routing en câbles, effets par entrée, journal des actions, presets. <code>REKA.exe --view pulse</code> saute la question.</span><span lang="en">at launch, REKA asks which screen to open. A single page: routing as cables, per-input effects, action log, presets. <code>REKA.exe --view pulse</code> skips the question.</span></p></div>
+        <div class="feat"><button class="zoom" type="button" data-full="assets/img/spectre.webp" aria-label="Agrandir" data-label-fr="Agrandir" data-label-en="Enlarge"><img src="assets/img/spectre.webp" width="862" height="582" loading="lazy" alt=""></button><p><b><span lang="fr">Spectre sur chaque strip :</span><span lang="en">Spectrum on every strip:</span></b> <span lang="fr">le son de chaque entrée après ses effets, des graves aux aigus. ⚙ → Interface → Spectre.</span><span lang="en">each input's sound after its effects, from lows to highs. ⚙ → Interface → Spectre.</span></p></div>
+        <div class="feat"><button class="zoom" type="button" data-full="assets/img/interfaces-galerie.webp" aria-label="Agrandir" data-label-fr="Agrandir" data-label-en="Enlarge"><img src="assets/img/interfaces-galerie.webp" width="1608" height="1420" loading="lazy" alt=""></button><p><b><span lang="fr">Styles d'interface :</span><span lang="en">Interface styles:</span></b> <span lang="fr">15 styles changent la forme de toute la console : Cantabile, Lecteur 2000, Console analogique, Rack 19", Terminal, Hi-fi 70s… Densité compacte, normale ou aérée ; strips verticales ou horizontales.</span><span lang="en">15 styles change the shape of the whole console: Cantabile, Lecteur 2000, Console analogique, Rack 19", Terminal, Hi-fi 70s… Compact, normal or airy density; vertical or horizontal strips.</span></p></div>
+        <div class="feat"><button class="zoom" type="button" data-full="assets/img/reglages-audio.webp" aria-label="Agrandir" data-label-fr="Agrandir" data-label-en="Enlarge"><img src="assets/img/reglages-audio.webp" width="1240" height="1060" loading="lazy" alt=""></button><p><b><span lang="fr">Casque et surround :</span><span lang="en">Headphones and surround:</span></b> <span lang="fr">tape le modèle de ton casque, REKA corrige sa courbe avec le profil AutoEQ. Surround virtuel jusqu'en 7.1, avec tous les moteurs.</span><span lang="en">type your headphone model, REKA corrects its curve with the AutoEQ profile. Virtual surround up to 7.1, with every engine.</span></p></div>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -200,7 +220,6 @@
         <a href="https://discord.gg/EqEpH2RMeW">Discord</a>
       </div>
     </div>
-    <div class="foot-mark" aria-hidden="true"><img src="assets/img/icon-512.png" width="512" height="512" alt="" loading="lazy"><b>REKA</b></div>
     <div class="foot-bottom">
       <span>© 2026 REKA</span>
       <a href="#contenu"><span lang="fr">Retour en haut ↑</span><span lang="en">Back to top ↑</span></a>
@@ -219,6 +238,6 @@
 <script src="assets/js/vendor/lenis.min.js" defer></script>
 <script src="assets/js/site.js?v=6" defer></script>
 <script src="assets/js/gl.js?v=2" defer></script>
-<script src="assets/js/story.js?v=4" defer></script>
+<script src="assets/js/story.js?v=5" defer></script>
 </body>
 </html>

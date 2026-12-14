@@ -54,9 +54,9 @@
 /* ---------- 1. Ouverture ---------- */
 
 .hero-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2.5rem; padding: 8.0625rem var(--margin) 1.5625rem; }
-.hero-title { width: 100%; display: flex; justify-content: space-between; align-items: center; margin: 0; font-size: var(--fs-h1); font-weight: 500; line-height: var(--lh-h1); padding: 0 .1875rem 0 .125rem; }
+.hero-title { width: 100%; display: flex; justify-content: space-between; align-items: center; margin: 0; font-size: var(--fs-h1); font-weight: 300; line-height: var(--lh-h1); padding: 0 .1875rem 0 .125rem; }
 .hero-title .g2 { text-align: right; }
-.hero-texts { display: flex; flex-direction: column; gap: .75rem; font-size: var(--fs-para); font-weight: 600; line-height: var(--lh-para); --step: 13.875rem; }
+.hero-texts { display: flex; flex-direction: column; gap: .75rem; font-size: .9375rem; font-weight: 400; line-height: 1.35; --step: 13.875rem; }
 .hero-texts p { margin: 0; }
 .hero-texts .t1 { max-width: 17.375rem; }
 .hero-texts .t2 { margin-left: var(--step); max-width: 16.0625rem; }
@@ -85,3 +85,38 @@
 /* Boutons à la place du troisième texte (dernier tableau). Le mélange inverse les couleurs :
    le bouton blanc paraît noir, le noir paraît clair. */
 .hero-texts .acts { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* ---------- Bandes d'information, à la manière de reaper.fm ----------
+   Colonnes de texte sur 1000 px, titres fins, une bande claire, une grise, une sombre. */
+
+.band { position: relative; z-index: 1; padding: 3.5rem var(--margin); font-size: .9375rem; line-height: 1.45; }
+.band-in { max-width: 62.5rem; margin: 0 auto; }
+.band p { margin: 0 0 .9em; }
+.band-h { font-size: 2.25rem; font-weight: 300; line-height: 1.1; margin: 0 0 1.25rem; }
+.band-h2 { font-size: 1.875rem; font-weight: 300; line-height: 1.1; margin: 0 0 1rem; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 2rem; align-items: start; }
+.cols-news { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: start; }
+.band a:not(.btn) { font-weight: 700; }
+.band-intro { background: var(--bg); border-top: 1px solid var(--hairline); }
+.band-intro .dl { display: flex; align-items: center; gap: .75rem; margin-top: 1.25rem; }
+.band-grey { background: #a7b2b2; color: #111; }
+.band-grey code { background: rgba(0,0,0,.08); }
+.facts { margin: 0; padding-left: 1.1rem; font-size: .8125rem; line-height: 1.3; }
+.facts li { margin-bottom: .45rem; }
+.band-dark { background: #2f2f2f; color: #d6d6d6; }
+.band-dark .band-h { color: #fff; }
+.band-dark code { background: rgba(255,255,255,.1); }
+.band-dark a:not(.btn) { color: #fff; }
+.log { margin: 1.5rem 0 1rem; display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem; }
+.log dt { color: #fff; font-weight: 600; }
+.log dd { margin: 0; }
+.feat { display: grid; grid-template-columns: 12.5rem 1fr; gap: 1rem; background: #3a3a3a; padding: .75rem; margin-bottom: .6rem; align-items: start; }
+.feat .zoom { border: 0; padding: 0; background: #000; cursor: zoom-in; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.feat .zoom img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.feat p { margin: 0; }
+.feat b { color: #fff; font-weight: 400; }
+
+@media (max-width: 900px) {
+  .cols3, .cols-news { grid-template-columns: 1fr; }
+  .feat { grid-template-columns: 8rem 1fr; }
+}

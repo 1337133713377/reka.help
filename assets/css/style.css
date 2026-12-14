@@ -1,7 +1,6 @@
 /* REKA — styles communs (accueil, aide, 404).
-   Repris au plus près de premotio.com : fond #f5f5f7, texte #1d1d1f, Inter Tight sans
-   resserrement, titres 100 / 52 / 36 px, textes courts en 16 px graisse 600, en-tête en verre,
-   boutons-pilules à flèche, pied de page noir avec le logo sur toute la largeur. */
+   Fond #f5f5f7, texte #1d1d1f ; Open Sans, titres fins à la manière de reaper.fm ; en-tête en
+   barre pleine, boutons rectangulaires, pied de page noir sobre. */
 
 :root {
   --bg: #f5f5f7;
@@ -22,7 +21,7 @@
   --accent: #34c759;
   --red: #e5383b;
 
-  --font: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Consolas, "Cascadia Mono", monospace;
 
   --fs-h1: 6.25rem;
@@ -87,10 +86,10 @@ html[data-lang="en"] [lang="fr"]:not(html) { display: none !important; }
 
 /* ---------- Typographie ---------- */
 
-.h1, .display, .title { font-size: var(--fs-h1); font-weight: 500; line-height: var(--lh-h1); margin: 0; }
-.h2, .title-s { font-size: var(--fs-h2); font-weight: 500; line-height: 1; margin: 0; }
-.h3 { font-size: var(--fs-h3); font-weight: 500; line-height: 1; margin: 0; }
-.para, .lead { font-size: var(--fs-para); font-weight: 600; line-height: var(--lh-para); margin: 0; max-width: 17rem; }
+.h1, .display, .title { font-size: var(--fs-h1); font-weight: 300; line-height: var(--lh-h1); margin: 0; }
+.h2, .title-s { font-size: var(--fs-h2); font-weight: 300; line-height: 1; margin: 0; }
+.h3 { font-size: var(--fs-h3); font-weight: 400; line-height: 1; margin: 0; }
+.para, .lead { font-size: var(--fs-body); font-weight: 400; line-height: 1.4; margin: 0; max-width: 26rem; }
 .small { font-size: .8125rem; color: var(--muted); line-height: 1.35; }
 .eyebrow { font-size: var(--fs-label); font-weight: 500; color: var(--muted); }
 .muted { color: var(--muted); }
@@ -207,17 +206,14 @@ details.faq .answer, details.faq > p { padding: 0 2rem 1.2rem 0; color: var(--se
 
 .foot { position: relative; z-index: 2; background: var(--inverse-bg); color: var(--bg); padding: 4rem 0 2rem; overflow: hidden; }
 .foot .wrap { max-width: none; }
-.foot-top { display: flex; gap: 1.25rem; padding-bottom: 2rem; }
+.foot-top { display: flex; gap: 1.25rem; padding-bottom: 3rem; margin-bottom: 2rem; border-bottom: 1px solid var(--inverse-border); }
 .foot-top > div:first-child { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
-.foot-claim { font-size: var(--fs-h2); font-weight: 500; line-height: 1; margin: 0; white-space: nowrap; }
+.foot-claim { font-size: var(--fs-h2); font-weight: 300; line-height: 1; margin: 0; white-space: nowrap; }
 .foot-top .mail { font-size: var(--fs-para); font-weight: 500; line-height: 1; color: var(--bg); background-image: linear-gradient(90deg, currentColor 50%, transparent 50%); background-size: .375rem 1px; background-repeat: repeat-x; background-position: 0 100%; padding-bottom: .2rem; }
 .foot-col { flex: .5; display: flex; flex-direction: column; align-items: flex-start; gap: .625rem; padding-top: .5rem; font-size: var(--fs-para); font-weight: 500; line-height: 1; }
 .foot-col .h { font-size: var(--fs-label); color: var(--inverse-muted); margin-bottom: .1rem; }
 .foot-col a { color: var(--bg); transition: color .2s; }
 .foot-col a:hover { color: var(--inverse-muted); }
-.foot-mark { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); margin: 4rem 0; }
-.foot-mark img { width: clamp(5rem, 14.5vw, 13rem); height: auto; border-radius: 22%; flex: none; background: #fff; }
-.foot-mark b { font-size: clamp(5rem, 22vw, 21rem); font-weight: 500; line-height: .74; white-space: nowrap; padding-bottom: .04em; }
 .foot-bottom { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; font-size: var(--fs-label); font-weight: 500; line-height: 1; color: var(--bg); }
 .foot-bottom > :last-child { justify-self: end; text-align: right; }
 .foot-bottom b { font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
