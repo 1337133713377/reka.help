@@ -122,16 +122,15 @@
 
 /* ---------- 6. Moteurs : image déformée ---------- */
 
-.eng-title { position: absolute; left: calc(var(--margin) - .1875rem); top: calc(var(--nav) + 2.75rem); color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
-.eng-desc { position: absolute; right: var(--margin); bottom: 2rem; width: min(20rem, 40vw); color: #fff; font-size: var(--fs-para); font-weight: 600; line-height: var(--lh-para); text-shadow: 0 1px 14px rgba(0,0,0,.45); }
+.eng-title { position: absolute; left: calc(var(--margin) - .1875rem); top: calc(var(--nav) + 2.75rem); }
+.eng-desc { position: absolute; right: var(--margin); bottom: 2rem; width: min(20rem, 40vw); font-size: var(--fs-para); font-weight: 600; line-height: var(--lh-para); }
 .eng-desc p { display: none; margin: 0 0 .75rem; }
 .eng-desc p.on { display: block; animation: rise .7s var(--ease); }
 .eng-desc b { font-weight: 700; }
-.eng-desc code { background: rgba(255,255,255,.2); }
 .eng-desc a { text-decoration: underline; text-underline-offset: 2px; font-weight: 500; opacity: .9; }
 @keyframes rise { from { opacity: 0; transform: translateY(.8rem); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 .eng-controls { position: absolute; left: var(--margin); bottom: 2rem; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; max-width: calc(100% - 2 * var(--margin) - 22rem); }
-.ctrl { display: inline-flex; align-items: center; gap: .125rem; padding: .25rem; border-radius: 999px; background: #fff; }
+.ctrl { display: inline-flex; align-items: center; gap: .125rem; padding: .25rem; border-radius: 999px; background: #fff; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--hairline); }
 .ctrl button { border: 0; background: none; cursor: pointer; height: 3rem; padding: 0 .75rem; border-radius: 999px; font-size: var(--fs-control); font-weight: 500; line-height: 1; color: var(--fg); transition: background .3s, color .3s; }
 .ctrl button[aria-pressed="true"] { background: var(--fg); color: #fff; }
 .ctrl-amount { gap: 1.25rem; padding-right: 1.25rem; font-size: var(--fs-control); font-weight: 500; }
@@ -139,7 +138,7 @@
 .ctrl-amount .amt i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--amt, .5) * 100%); background: #e2e2e6; border-radius: 999px; transition: width .4s var(--ease); }
 .ctrl-amount .amt span { position: relative; }
 .ctrl-amount b { font-size: var(--fs-label); font-weight: 600; white-space: nowrap; }
-.s-engines .fb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.2); }
+.s-engines .fb { position: absolute; right: var(--margin); top: 50%; width: calc(5 * var(--col) + 4 * var(--gutter)); transform: translateY(-50%); border-radius: var(--radius-card); }
 
 /* ---------- 7. Discord ---------- */
 

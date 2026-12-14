@@ -312,7 +312,7 @@
 
   /* ---------- Chargement ---------- */
 
-  var atlasImg = null, photoImg = null, loaded = false, introStart = 0;
+  var atlasImg = null, loaded = false, introStart = 0;
   function finishLoad() {
     if (loaded) return;
     loaded = true;
@@ -352,164 +352,45 @@
     xhr.send();
     setTimeout(function () { if (!loaded) { real = 100; finishLoad(); } }, 7000);
   })();
-  loadImg("assets/img/console.webp", function (im) {
-    photoImg = im;
-    if (im && renderer) { try { renderer.setPhoto(im); } catch (e) { /* l'image de secours reste */ } }
-  });
+  /* ---------- L'anneau de cartes ----------
+     Un seul objet pour tout le site : l'anneau de l'ouverture. Il tourne avec le temps et le
+     défilement, et se décale d'un tableau à l'autre pour laisser la place au contenu. */
 
-  /* ---------- Cartes : dispositions ---------- */
-
-  var N = 40;
-  var THEME_TILES = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  var N = 18;
   function tileOf(k) { return (k * 7 + 3) % 30; }
   function base() { var w = Math.min(vh * .24, vw * (vw < 640 ? .34 : .17)); return { w: w, h: w * 1.25 }; }
-  function P(x, y, z, rx, ry, rz, s, o, tile, clip) { var b = base(); return { x: x, y: y, z: z, rx: rx, ry: ry, rz: rz, w: b.w * s, h: b.h * s, o: o, tile: tile, clip: clip === undefined ? 1e5 : clip }; }
 
-  /* Rotation d'un vecteur par les mêmes angles que la carte (Ry · Rx · Rz). */
-  function rot(v, rx, ry, rz) {
-    var x = v[0], y = v[1], z = v[2], c, s, t;
-    c = Math.cos(rz); s = Math.sin(rz); t = x * c - y * s; y = x * s + y * c; x = t;
-    c = Math.cos(rx); s = Math.sin(rx); t = y * c - z * s; z = y * s + z * c; y = t;
-    c = Math.cos(ry); s = Math.sin(ry); t = x * c + z * s; z = -x * s + z * c; x = t;
-    return [x, y, z];
+  /* Place de l'anneau pour chaque tableau : centre (en fraction de l'écran), taille, opacité. */
+  var SPOT = {
+    hero:     [0, -.02, 1, 1],
+    library:  [-.24, 0, .82, 1],
+    themes:   [.22, 0, .85, 1],
+    shortcut: [0, 0, 1, 1],
+    console:  [-.2, .02, .9, 1],
+    engines:  [.18, .04, .82, 1],
+    sync:     [.22, .2, .55, .9],
+    hp:       [0, .05, .92, 1],
+    pulse:    [-.05, .1, .82, 1],
+    styles:   [.25, 0, .72, 1]
+  };
+  var SPOT_M = { hero: [0, .06, 1.08, 1], library: [0, -.24, .9, 1], themes: [0, .2, .9, 1], console: [0, -.1, .9, .6], sync: [0, -.05, .9, .5], styles: [0, .22, .9, .7] };
+  function spot(s) {
+    var name = s && s.name;
+    if (vw < 640 && SPOT_M[name]) return SPOT_M[name];
+    return SPOT[name] || [0, 0, 1, vw < 640 ? .6 : 1];
   }
 
-  var now = 0;
-  var L = {};
-  /* Anneau qui tourne (ouverture). */
-  L.hero = function (k, t, intro) {
-    var n = 18;
-    if (k >= n) return P(0, vh * .1, -2000, 0, 0, 0, .6, 0, tileOf(k));
-    var R = Math.min(vw * .34, vh * .62) * (vw < 640 ? 1.25 : 1);
-    var a = k / n * Math.PI * 2 + now * .00012 + t * 1.6;
+  var now = 0, spin = 0;
+  function ring(k, sp, intro) {
+    var R = Math.min(vw * .34, vh * .62) * sp[2];
+    var a = k / N * Math.PI * 2 + spin;
     var tilt = -.32;
     var x = R * Math.sin(a), z0 = R * Math.cos(a);
-    var y = -z0 * Math.sin(tilt) + vh * (vw < 640 ? .1 : -.02), z = z0 * Math.cos(tilt) - R * .95;
-    var ii = ease(clamp(intro * 1.4 - k / n * .4));
-    return P(x, lerp(vh * .9, y, ii), z, tilt * .6, a, 0, lerp(.5, 1, ii), ii, tileOf(k));
-  };
-  /* Mur incliné coupé à mi-écran (bibliothèque). */
-  L.library = function (k, t) {
-    var cols = 6, b = base(), gx = b.w * 1.07, gy = b.h * 1.07;
-    var c = k % cols, r = Math.floor(k / cols);
-    var drift = (t - .5) * gy * 1.6;
-    if (vw < 640) { cols = 4; c = k % cols; r = Math.floor(k / cols); if (r > 4) return P(0, -vh, -2400, 0, 0, 0, .5, 0, tileOf(k)); gx *= .75; gy *= .75; drift *= .5; }
-    var u = (c - (cols - 1) / 2) * gx, v = (r - (vw < 640 ? 2 : 3)) * gy - drift;
-    var rx = .18, ry = .62, rz = -.1;
-    var p = rot([u, -v, 0], rx, ry, rz);
-    var cx = vw < 640 ? 0 : -vw * .2;
-    var cy = vw < 640 ? -vh * .24 : 0;
-    return P(cx + p[0], cy - p[1], p[2] - b.w * 1.2, rx, ry, rz, vw < 640 ? .75 : 1, 1, tileOf(k + 5), vw < 640 ? 1e5 : vw * .5);
-  };
-  /* Thèmes : une disposition par thème, la carte du thème en grand. */
-  function themeLayout(k, a, sub) {
-    var mob = vw < 640;
-    var cx = mob ? 0 : vw * .22, cy = mob ? vh * .18 : 0;
-    var b = base(), feat = (k === 0);
-    var big = mob ? 1.15 : 1.75;
-    var tileFeat = THEME_TILES[a];
-    if (feat) return P(cx, cy, 60, 0, -.12 + Math.sin(now * .0004) * .04, 0, big, 1, tileFeat);
-    var j = k - 1, n = N - 1, h1 = hash(k), h2 = hash(k + 50), h3 = hash(k + 99);
-    var tile = (tileFeat + 1 + j) % 30;
-    switch (a % 9) {
-      case 0: { // carrousel en arc derrière
-        if (j >= 14) return P(cx, cy, -2400, 0, 0, 0, .5, 0, tile);
-        var ang = (j - 6.5) / 14 * Math.PI * 1.1 + Math.sin(now * .0002) * .15;
-        var R = b.w * 2.6;
-        return P(cx + Math.sin(ang) * R, cy - b.h * .1, Math.cos(ang) * R - R - 200, 0, ang, 0, .9, .95, tile);
-      }
-      case 1: { // rosace : deux anneaux autour
-        var ring = j < 12 ? 0 : j < 30 ? 1 : 2;
-        if (ring === 2) return P(cx, cy, -2400, 0, 0, 0, .4, 0, tile);
-        var cnt = ring ? 18 : 12, idx = ring ? j - 12 : j;
-        var aa = idx / cnt * Math.PI * 2 + now * (ring ? -.00006 : .0001);
-        var rr = b.w * (ring ? 3.1 : 2);
-        return P(cx + Math.cos(aa) * rr, cy + Math.sin(aa) * rr, -300 - ring * 250, 0, 0, aa + Math.PI / 2, ring ? .7 : .8, .95, tile);
-      }
-      case 2: // une seule grande carte, les autres s'éloignent
-        return P(cx + (h1 - .5) * vw * .8, cy + (h2 - .5) * vh, -2600 - h3 * 800, 0, 0, (h1 - .5), .8, 0, tile);
-      case 3: { // rouleau autour de l'axe horizontal
-        if (j >= 16) return P(cx, cy, -2400, 0, 0, 0, .5, 0, tile);
-        var ar = j / 16 * Math.PI * 2 + now * .00025;
-        var Rr = b.h * 2.3;
-        return P(cx + (j % 2 ? 1 : -1) * b.w * .62, cy + Math.sin(ar) * Rr, Math.cos(ar) * Rr - Rr - 260, -ar, 0, 0, .85, smooth(-.9, .2, Math.cos(ar)), tile);
-      }
-      case 4: { // champ profond qui avance
-        var zz = ((h3 + now * .00005) % 1);
-        return P(cx + (h1 - .5) * vw * 1.1, cy + (h2 - .5) * vh * 1.1, lerp(-3200, 200, zz), 0, 0, (h2 - .5) * .3, .7, smooth(0, .25, zz) * (1 - smooth(.85, 1, zz)), tile);
-      }
-      case 5: { // pile en éventail
-        if (j >= 10) return P(cx, cy, -2400, 0, 0, 0, .5, 0, tile);
-        return P(cx + (j - 4.5) * b.w * .18 + b.w * .3, cy + (j - 4.5) * b.h * .05, -40 - j * 40, 0, 0, (j - 4.5) * .09, 1.2, .9, tile);
-      }
-      case 6: { // traînée vers le fond
-        if (j >= 18) return P(cx, cy, -2400, 0, 0, 0, .5, 0, tile);
-        var s = (j + 1) / 18;
-        return P(cx + s * vw * .3, cy - s * vh * .35 + Math.sin(j + now * .001) * 8, -s * 2400, 0, -.3, .1, 1, 1 - s * .6, tile);
-      }
-      case 7: { // grille 3 × 3
-        if (j >= 8) return P(cx, cy, -2400, 0, 0, 0, .5, 0, tile);
-        var g = j < 4 ? j : j + 1;
-        return P(cx + (g % 3 - 1) * b.w * 1.95, cy + (Math.floor(g / 3) - 1) * b.h * 1.5, -260, 0, 0, 0, .8, .95, tile);
-      }
-      default: { // cascade
-        if (j >= 14) return P(cx, cy, -2400, 0, 0, 0, .5, 0, tile);
-        var yy = (((j / 14) + now * .00006) % 1);
-        return P(cx + (j % 3 - 1) * b.w * 1.25, cy + lerp(-vh * .75, vh * .75, yy), -300 - (j % 3) * 120, 0, 0, (j % 3 - 1) * .08, .8, smooth(0, .15, yy) * (1 - smooth(.85, 1, yy)), tile);
-      }
-    }
+    var y = -z0 * Math.sin(tilt) + vh * sp[1], z = z0 * Math.cos(tilt) - R * .95;
+    var ii = ease(clamp(intro * 1.4 - k / N * .4));
+    var b = base(), sc = lerp(.5, 1, ii) * sp[2];
+    return { x: vw * sp[0] + x, y: lerp(vh * .9, y, ii), z: z, rx: tilt * .6, ry: a, rz: 0, w: b.w * sc, h: b.h * sc, o: ii * sp[3], tile: tileOf(k) };
   }
-  L.themes = function (k, t) {
-    var n = THEME_TILES.length;
-    var u = clamp((t - .05) / .9) * n;
-    var a = Math.min(n - 1, Math.floor(u)), f = u - a;
-    var p = themeLayout(k, a, f);
-    if (f > .82 && a < n - 1) {
-      var m = easeIO(clamp((f - .82) / .18 * 1.25 - hash(k + 7) * .25));
-      p = mix(p, themeLayout(k, a + 1, 0), m);
-    }
-    return p;
-  };
-  /* Pile qui traverse la phrase. */
-  L.shortcut = function (k, t) {
-    if (k >= 9) return P(0, 0, -2600, 0, 0, 0, .5, 0, tileOf(k));
-    var b = base();
-    var x = lerp(vw * .75, -vw * .75, t) + (k - 4) * b.w * .28;
-    return P(x, Math.sin(k * 1.7) * b.h * .12, -k * 30, 0, -.25, (k - 4) * .06, 1.25, 1, (k * 3 + 9) % 30);
-  };
-  /* Les cartes rentrent dans le panneau de la console. */
-  function gather(k, o) {
-    var pr = panelRect();
-    return P(pr.x + (hash(k) - .5) * pr.w * .3, pr.y + (hash(k + 3) - .5) * pr.h * .3, -900, 0, 0, (hash(k + 5) - .5) * .4, .3, o, tileOf(k));
-  }
-  var panelEl = $(".panel");
-  var pcache = null;
-  function panelRect() {
-    if (!pcache && panelEl) {
-      var r = panelEl.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-      pcache = { x: r.left - sr.left + r.width / 2 - vw / 2, y: r.top - sr.top + r.height / 2 - vh / 2, w: r.width, h: r.height };
-    }
-    return pcache || { x: 0, y: 0, w: vw, h: vh };
-  }
-  L.console = function (k) { return gather(k, 0); };
-  function hidden(k) { return gather(k, 0); }
-
-  function mix(a, b, m) {
-    return {
-      x: lerp(a.x, b.x, m), y: lerp(a.y, b.y, m), z: lerp(a.z, b.z, m),
-      rx: lerp(a.rx, b.rx, m), ry: lerp(a.ry, b.ry, m), rz: lerp(a.rz, b.rz, m),
-      w: lerp(a.w, b.w, m), h: lerp(a.h, b.h, m), o: lerp(a.o, b.o, m),
-      tile: m < .5 ? a.tile : b.tile, clip: lerp(Math.min(a.clip, vw * 3), Math.min(b.clip, vw * 3), m)
-    };
-  }
-  function poseFor(s, k, t, intro) {
-    var f = s && L[s.name];
-    return f ? f(k, t, intro) : hidden(k);
-  }
-
-  /* ---------- Image déformée (moteurs) ---------- */
-
-  var modeNow = 2;
 
   /* ---------- Boucle ---------- */
 
@@ -522,7 +403,7 @@
   function frame(time) {
     now = time;
     if (lenis) lenis.raf(time);
-    if (stage.clientWidth !== lastW || stage.clientHeight !== lastH) { lastW = stage.clientWidth; lastH = stage.clientHeight; pcache = null; layout(); }
+    if (stage.clientWidth !== lastW || stage.clientHeight !== lastH) { lastW = stage.clientWidth; lastH = stage.clientHeight; layout(); }
     var y = scrollY - storyTop;
     var intro = loaded && introStart ? clamp((time - introStart) / 1600) : 0;
 
@@ -603,54 +484,31 @@
     runOpener(scrollY, innerHeight);
     updateRuler(scrollY);
 
-    /* Cartes. */
+    /* L'anneau. */
     if (renderer) {
-      var poses = [];
-      var idx = -1;
+      spin = now * .00012 + y / vh * .55;
+      var idx = 0;
       for (var i = 0; i < scenes.length; i++) if (y >= scenes[i].start) idx = i;
-      var a = scenes[Math.max(0, idx)];
-      var bnext = null, m = 0;
-      if (idx >= 0) {
-        var prev = scenes[idx - 1];
-        if (prev && a.t < a.w[1]) {
-          var A0 = prev.start + prev.w[2] * prev.L, B0 = a.start + a.w[1] * a.L;
-          m = clamp((y - A0) / (B0 - A0)); bnext = a; a = prev;
-        } else if (a.t > a.w[2]) {
-          var nx = scenes[idx + 1];
-          var A1 = a.start + a.w[2] * a.L;
-          var B1 = nx ? nx.start + nx.w[1] * nx.L : a.start + a.L;
-          m = clamp((y - A1) / (B1 - A1)); bnext = nx || "end";
-        }
+      var sa = scenes[idx], sb = null, m = 0;
+      if (sa.t > sa.w[2] && scenes[idx + 1]) {
+        sb = scenes[idx + 1];
+        m = clamp((y - (sa.start + sa.w[2] * sa.L)) / (sb.start + sb.w[1] * sb.L - (sa.start + sa.w[2] * sa.L)));
+      } else if (idx > 0 && sa.t < sa.w[1]) {
+        sb = sa; sa = scenes[idx - 1];
+        m = clamp((y - (sa.start + sa.w[2] * sa.L)) / (sb.start + sb.w[1] * sb.L - (sa.start + sa.w[2] * sa.L)));
       }
-      var ta = a ? a.t : 0;
-      for (var k = 0; k < N; k++) {
-        var p0 = poseFor(a, k, clamp(ta), intro);
-        if (bnext) {
-          var mk = easeIO(clamp(m * 1.4 - (k / N) * .4));
-          var p1 = bnext === "end" ? hidden(k) : poseFor(bnext, k, clamp(bnext.t), 1);
-          p0 = mix(p0, p1, mk);
-        }
-        poses.push(p0);
-      }
-      if (y < 0 && scenes[0]) { /* au-dessus de la scène : rien */ }
-      if (y > scenes[scenes.length - 1].start + scenes[scenes.length - 1].L) poses = [];
-
-      /* Image des moteurs. */
-      var se = byName.engines, photo = null;
-      if (se && se.on) {
-        var vis = smooth(se.w[0], se.w[1], se.t) * (1 - smooth(se.w[2], se.w[3], se.t));
-        amt += (amtTarget - amt) * .06;
-        modeNow = delays[engine][3];
-        photo = { o: vis, mode: modeNow, amt: amt * (.85 + .15 * Math.sin(time * .0009)), fade: smooth(se.w[0], se.w[1] + .12, se.t), time: time * .001 };
-      }
-      var vel = velocity();
-      renderer.draw(poses, photo, clamp(vel * .0009, -.025, .025));
+      var p0 = spot(sa), p1 = sb ? spot(sb) : p0, mm = easeIO(m);
+      var sp = [lerp(p0[0], p1[0], mm), lerp(p0[1], p1[1], mm), lerp(p0[2], p1[2], mm), lerp(p0[3], p1[3], mm)];
+      var poses = [];
+      for (var k = 0; k < N; k++) poses.push(ring(k, sp, intro));
+      var last = scenes[scenes.length - 1];
+      if (y > last.start + last.L) poses = [];
+      renderer.draw(poses, null, clamp(velocity() * .0009, -.025, .025));
     }
 
     requestAnimationFrame(frame);
   }
 
-  addEventListener("resize", function () { pcache = null; });
   layout();
   if (location.hash) {
     var tgt = null;
