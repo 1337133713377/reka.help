@@ -176,7 +176,9 @@ html[data-lang="en"] [lang="fr"]:not(html) { display: none !important; }
 .nav.open .menu-toggle span:first-child { transform: translateY(2.75px) rotate(45deg); }
 .nav.open .menu-toggle span:last-child { transform: translateY(-2.75px) rotate(-45deg); }
 
-@media (max-width: 1024px) {
+/* Entre 1141 et 1340 px, six liens tiennent si on les resserre et qu'on retire Discord de l'en-tête. */
+@media (max-width: 1340px) { .nav-links { gap: 1.1rem; } .nav-right .hide-s { display: none; } }
+@media (max-width: 1140px) {
   .nav-links {
     left: 0; right: 0; top: calc(100% + .5rem); transform: translateY(-.5rem);
     flex-direction: column; gap: 0; padding: .5rem;
