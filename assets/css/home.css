@@ -123,3 +123,16 @@
   .cols3, .cols-news { grid-template-columns: 1fr; }
   .feat { grid-template-columns: 8rem 1fr; }
 }
+
+/* ---------- Traitements payants : trois cartes noires sur la bande grise ---------- */
+
+.shop-head { max-width: 40rem; margin-bottom: 1.75rem; }
+.offers { align-items: stretch; }
+.offer { display: flex; flex-direction: column; align-items: flex-start; background: #000; color: #b4bbba; padding: 1.5rem; border-radius: .375rem; }
+.offer h3 { margin: 0 0 1rem; font-size: 1.125rem; font-weight: 600; line-height: 1.2; color: #fff; }
+.offer .price { margin: 0 0 1.5rem; font-size: 2.75rem; font-weight: 300; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.offer .price s { font-size: 1.125rem; color: var(--muted); margin-left: .35rem; }
+.offer .offer-note { margin: -1rem 0 1.5rem; font-size: .8125rem; }
+.offer .btn { margin-top: auto; }
+.offer-bundle { box-shadow: inset 0 0 0 1px var(--fg); }
+.band-grey .shop-tax { color: #2b2b2b; margin: 1.25rem 0 0; }
