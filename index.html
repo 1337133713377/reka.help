@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v=12">
-<link rel="stylesheet" href="assets/css/home.css?v=9">
+<link rel="stylesheet" href="assets/css/home.css?v=10">
 <link rel="preload" href="assets/img/cards.webp" as="image" type="image/webp">
 <script>
 (function(){var d=document.documentElement,l=null;d.className+=" js";try{l=localStorage.getItem("reka-lang")}catch(e){}var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="fr")l=q;if(l!=="en"&&l!=="fr")l=(navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en";d.setAttribute("data-lang",l);d.setAttribute("lang",l)})();
@@ -74,6 +74,20 @@
         </div>
       </div>
       <img class="fb" src="assets/img/console-1034.webp" width="1034" height="860" alt="La console REKA" data-alt-fr="La console REKA" data-alt-en="The REKA console">
+    </section>
+
+    <section class="scene" data-scene="traitements" data-len="100" data-w="0,.25,.72,1">
+      <div class="hero-wrap blend">
+        <h2 class="hero-title">
+          <span class="g1" data-rv="chars"><span lang="fr">Traitements</span><span lang="en">Processing</span></span>
+          <span class="g2" data-rv="chars"><span lang="fr">micro et<br>diffusion</span><span lang="en">mic and<br>stream</span></span>
+        </h2>
+        <div class="hero-texts">
+          <p class="t1" data-rv><span lang="fr">Traitement Micro et Traitement Diffusion : 10&nbsp;€ chacun.</span><span lang="en">Mic processing and Stream processing: €10 each.</span></p>
+          <p class="t2" data-rv><span lang="fr">Les deux ensemble : 15&nbsp;€ au lieu de 20&nbsp;€. Paiement unique.</span><span lang="en">Both together: €15 instead of €20. One-time payment.</span></p>
+          <p class="t3 acts" data-rv><a class="btn" href="https://buy.stripe.com/eVq3cw1LEd5C8nLeHb6Vq02"><span lang="fr">Acheter le bundle</span><span lang="en">Buy the bundle</span></a><a class="btn btn-ghost" href="./#traitements"><span lang="fr">Voir les traitements</span><span lang="en">See the packs</span></a></p>
+        </div>
+      </div>
     </section>
 
     <section class="scene" data-scene="effets" data-len="100" data-w="0,.25,.72,1">
@@ -138,6 +152,35 @@
   </div>
 </section>
 
+<section class="band band-light" id="traitements">
+  <div class="band-in">
+    <div class="shop-head">
+      <h2 class="band-h"><span lang="fr">Traitements</span><span lang="en">Processing</span></h2>
+      <p><span lang="fr">REKA reste gratuite. Les traitements sont en option, en paiement unique sur Stripe.</span><span lang="en">REKA stays free. The processing packs are optional, a one-time payment on Stripe.</span></p>
+    </div>
+    <div class="cols3 offers">
+      <div class="offer">
+        <h3><span lang="fr">Traitement Micro</span><span lang="en">Mic processing</span></h3>
+        <p class="price"><span lang="fr">10&nbsp;€</span><span lang="en">€10</span></p>
+        <a class="btn" href="https://buy.stripe.com/00wbJ2eyq2qYdI5dD76Vq00"><span lang="fr">Acheter</span><span lang="en">Buy</span></a>
+      </div>
+      <div class="offer">
+        <h3><span lang="fr">Traitement Diffusion</span><span lang="en">Stream processing</span></h3>
+        <p class="price"><span lang="fr">10&nbsp;€</span><span lang="en">€10</span></p>
+        <a class="btn" href="https://buy.stripe.com/7sY8wQ75Yd5C33r2Yt6Vq01"><span lang="fr">Acheter</span><span lang="en">Buy</span></a>
+      </div>
+      <div class="offer offer-bundle">
+        <span class="offer-tag"><span lang="fr">Le plus avantageux</span><span lang="en">Best value</span></span>
+        <h3><span lang="fr">Bundle Micro + diffusion</span><span lang="en">Mic + stream bundle</span></h3>
+        <p class="price"><span lang="fr">15&nbsp;€</span><span lang="en">€15</span> <s><span lang="fr">20&nbsp;€</span><span lang="en">€20</span></s></p>
+        <p class="offer-note"><span lang="fr">Les deux traitements, 5&nbsp;€ de moins.</span><span lang="en">Both packs, €5 less.</span></p>
+        <a class="btn" href="https://buy.stripe.com/eVq3cw1LEd5C8nLeHb6Vq02"><span lang="fr">Acheter le bundle</span><span lang="en">Buy the bundle</span></a>
+      </div>
+    </div>
+    <p class="small shop-tax"><span lang="fr">Prix hors taxes : la TVA de ton pays s'ajoute au moment du paiement.</span><span lang="en">Prices exclude tax: your country's VAT is added at checkout.</span></p>
+  </div>
+</section>
+
 <section class="band band-grey" id="ecoute">
   <div class="band-in cols3">
     <div>
@@ -184,34 +227,6 @@
         <div class="feat"><button class="zoom" type="button" data-full="assets/img/interfaces-galerie.webp" aria-label="Agrandir" data-label-fr="Agrandir" data-label-en="Enlarge"><img src="assets/img/interfaces-galerie.webp" width="1608" height="1420" loading="lazy" alt=""></button><p><b><span lang="fr">Styles d'interface :</span><span lang="en">Interface styles:</span></b> <span lang="fr">15 styles changent la forme de toute la console : Cantabile, Lecteur 2000, Console analogique, Rack 19", Terminal, Hi-fi 70s… Densité compacte, normale ou aérée ; strips verticales ou horizontales.</span><span lang="en">15 styles change the shape of the whole console: Cantabile, Lecteur 2000, Console analogique, Rack 19", Terminal, Hi-fi 70s… Compact, normal or airy density; vertical or horizontal strips.</span></p></div>
         <div class="feat"><button class="zoom" type="button" data-full="assets/img/reglages-audio.webp" aria-label="Agrandir" data-label-fr="Agrandir" data-label-en="Enlarge"><img src="assets/img/reglages-audio.webp" width="1240" height="1060" loading="lazy" alt=""></button><p><b><span lang="fr">Casque et surround :</span><span lang="en">Headphones and surround:</span></b> <span lang="fr">tape le modèle de ton casque, REKA corrige sa courbe avec le profil AutoEQ. Surround virtuel jusqu'en 7.1, avec tous les moteurs.</span><span lang="en">type your headphone model, REKA corrects its curve with the AutoEQ profile. Virtual surround up to 7.1, with every engine.</span></p></div>
     </div>
-  </div>
-</section>
-
-<section class="band band-grey" id="traitements">
-  <div class="band-in">
-    <div class="shop-head">
-      <h2 class="band-h"><span lang="fr">Traitements</span><span lang="en">Processing</span></h2>
-      <p><span lang="fr">REKA reste gratuite. Les traitements sont en option, en paiement unique sur Stripe.</span><span lang="en">REKA stays free. The processing packs are optional, a one-time payment on Stripe.</span></p>
-    </div>
-    <div class="cols3 offers">
-      <div class="offer">
-        <h3><span lang="fr">Traitement Micro</span><span lang="en">Mic processing</span></h3>
-        <p class="price"><span lang="fr">10&nbsp;€</span><span lang="en">€10</span></p>
-        <a class="btn" href="https://buy.stripe.com/00wbJ2eyq2qYdI5dD76Vq00"><span lang="fr">Acheter</span><span lang="en">Buy</span></a>
-      </div>
-      <div class="offer">
-        <h3><span lang="fr">Traitement Diffusion</span><span lang="en">Stream processing</span></h3>
-        <p class="price"><span lang="fr">10&nbsp;€</span><span lang="en">€10</span></p>
-        <a class="btn" href="https://buy.stripe.com/7sY8wQ75Yd5C33r2Yt6Vq01"><span lang="fr">Acheter</span><span lang="en">Buy</span></a>
-      </div>
-      <div class="offer offer-bundle">
-        <h3><span lang="fr">Bundle Micro + diffusion</span><span lang="en">Mic + stream bundle</span></h3>
-        <p class="price"><span lang="fr">15&nbsp;€</span><span lang="en">€15</span> <s><span lang="fr">20&nbsp;€</span><span lang="en">€20</span></s></p>
-        <p class="offer-note"><span lang="fr">Les deux traitements, 5&nbsp;€ de moins.</span><span lang="en">Both packs, €5 less.</span></p>
-        <a class="btn" href="https://buy.stripe.com/eVq3cw1LEd5C8nLeHb6Vq02"><span lang="fr">Acheter le bundle</span><span lang="en">Buy the bundle</span></a>
-      </div>
-    </div>
-    <p class="small shop-tax"><span lang="fr">Prix hors taxes : la TVA de ton pays s'ajoute au moment du paiement.</span><span lang="en">Prices exclude tax: your country's VAT is added at checkout.</span></p>
   </div>
 </section>
 

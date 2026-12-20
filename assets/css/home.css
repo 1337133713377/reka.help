@@ -65,6 +65,9 @@
 .scene .fb { position: absolute; left: 50%; top: 52%; width: min(34rem, 70vw); transform: translate(-50%, -50%) rotate(-3deg); border-radius: var(--radius-card); box-shadow: 0 30px 60px -20px rgba(0,0,0,.35); }
 
 
+/* Entre 641 et 900 px, les mots longs (Voicemeeter, Traitements) débordaient : le titre suit la largeur. */
+@media (min-width: 641px) and (max-width: 900px) { .hero-title { font-size: min(var(--fs-h1), 9.5vw); } }
+
 /* ---------- Téléphone ---------- */
 
 @media (max-width: 640px) {
@@ -124,7 +127,7 @@
   .feat { grid-template-columns: 8rem 1fr; }
 }
 
-/* ---------- Traitements payants : trois cartes noires sur la bande grise ---------- */
+/* ---------- Traitements payants : trois cartes noires sur la seule bande claire du site ---------- */
 
 .shop-head { max-width: 40rem; margin-bottom: 1.75rem; }
 .offers { align-items: stretch; }
@@ -134,5 +137,7 @@
 .offer .price s { font-size: 1.125rem; color: var(--muted); margin-left: .35rem; }
 .offer .offer-note { margin: -1rem 0 1.5rem; font-size: .8125rem; }
 .offer .btn { margin-top: auto; }
-.offer-bundle { box-shadow: inset 0 0 0 1px var(--fg); }
-.band-grey .shop-tax { color: #2b2b2b; margin: 1.25rem 0 0; }
+.offer-tag { margin: 0 0 .75rem; padding: .3rem .55rem; border-radius: .25rem; background: var(--fg); color: #000; font-size: .6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; line-height: 1; }
+.band-light { background: var(--fg); color: #1a1a1a; }
+.band-light .band-h { color: #000; }
+.band-light .shop-tax { color: #3a3a3a; margin: 1.25rem 0 0; }
